@@ -1,0 +1,12 @@
+# TEMPLATE (not run yet): copy to hardware/<name>.yaml and adjust to the real machine.
+name: h100-sxm
+display: 1x NVIDIA H100 SXM 80GB
+vendor: nvidia              # metrics via NVML (pip install nvidia-ml-py) or nvidia-smi
+arch: sm_90
+gpus: 1
+gpu_indices: [0]            # which GPUs the metrics read
+memory_gb: 80
+unified_memory: false
+peak_bw_gbs: 3350
+llamacpp_device: CUDA0
+docker_gpu_args: [--gpus, '"device=0"', --ipc=host]   # needs the NVIDIA Container Toolkit

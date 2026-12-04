@@ -1,0 +1,13 @@
+# llama.cpp build 12973 (first build with Qwen4). Build recipe: runtimes/llamacpp/b12973-rocm/
+engine: llamacpp
+version: llama.cpp build 12973 (59b716523, official ubuntu-rocm-10.0 release on server-rocm b12949 base), HIP
+launch: docker
+image: ghcr.io/ggml-org/llama.cpp:server-rocm-b12973-local
+requires: {vendor: amd}
+weights_format: gguf
+port: 8080
+health_path: /health
+args: [-m, "{weights}", --alias, "{alias}", -ngl, "999", -fa, "on", -c, "{ctx_slot}", -np, "1",
+       --jinja, --load-mode, none, --lazy-mode, "off", --metrics,   # b12973: --no-mmap became --load-mode none
+       --host, 0.0.0.0, --port, "{port}"]
+request_extra: {cache_prompt: false}

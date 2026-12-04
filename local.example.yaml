@@ -1,0 +1,5 @@
+# Copy to local.yaml (git-ignored) on each machine.
+hardware: mi300x                 # default for --hardware
+hf_cache: ~/.cache/huggingface   # host Hugging Face cache (holds hub/)
+port: 8663                       # host port the server is published on
+stop_containers: []              # other containers to stop while benchmarking (restarted afterwards)

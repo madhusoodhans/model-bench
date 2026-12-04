@@ -1,0 +1,12 @@
+# One AMD Instinct MI300X (the box all published Qwen4 results ran on).
+name: mi300x
+display: 1x AMD Instinct MI300X
+vendor: amd                 # amd | nvidia | apple | none: picks bench/metrics/<vendor>.py
+arch: gfx942                # matched against a runtime's `requires.arch`
+gpus: 1
+memory_gb: 192
+unified_memory: false
+peak_bw_gbs: 5300           # HBM3 peak, used for the "% of peak bandwidth" column
+llamacpp_device: ROCm0      # device name for llama.cpp --override-tensor
+docker_gpu_args: [--device, /dev/kfd, --device, /dev/dri, --group-add, video,
+                  --security-opt, seccomp=unconfined, -e, HIP_VISIBLE_DEVICES=0, --ipc=host]

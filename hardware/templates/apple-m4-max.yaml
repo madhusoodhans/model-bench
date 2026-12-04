@@ -1,0 +1,11 @@
+# TEMPLATE (not run yet): copy to hardware/<name>.yaml and set memory_gb / peak_bw_gbs for the real Mac.
+name: macbook-m4-max
+display: MacBook Pro, Apple M4 Max (40-core GPU, 128 GB)
+vendor: apple               # unified memory: no VRAM residency check; GPU power needs sudo (see bench/metrics/apple.py)
+arch: apple-m4
+gpus: 1
+memory_gb: 128
+unified_memory: true
+peak_bw_gbs: 546
+llamacpp_device: MTL0
+docker_gpu_args: []         # Docker on macOS has no GPU access: use runtimes with launch: native or external

@@ -1,0 +1,5 @@
+model: qwen4-35b-a3b
+weights: fp8
+runtime: vllm/qwen4-gfx942
+precision: FP8
+label: vLLM FP8

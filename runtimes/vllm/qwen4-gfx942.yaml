@@ -1,0 +1,15 @@
+# vLLM with Qwen4 support (PR #71659) compiled for gfx942. Build recipe: runtimes/vllm/qwen4-gfx942/
+engine: vllm
+version: vLLM 0.35.0.dev0+qwen4moe.a6e05c4 (PR #71659 built for gfx942 on vllm/vllm-openai-rocm:qwen4), ROCm, AITER on
+launch: docker              # docker | native | external
+image: vllm-openai-rocm:qwen4-gfx942-local
+requires: {vendor: amd, arch: [gfx942]}
+weights_format: safetensors
+port: 8000                  # port inside the container
+health_path: /health
+docker_args: [-e, VLLM_ROCM_USE_AITER=1, -e, HF_HUB_OFFLINE=1,
+              -e, HF_MODULES_CACHE=/tmp/hf_modules]   # remote code needs a writable dir when the HF cache is read-only
+args: ["{weights}", --served-model-name, "{alias}", --max-model-len, "{ctx_slot}",
+       --gpu-memory-utilization, "0.90", --max-num-seqs, "4", --seed, "42",
+       --no-enable-prefix-caching, --cpu-offload-gb, "0"]
+max_host_anon_gb: 16        # vLLM's Python engine holds several GB of host RAM by itself

@@ -1,0 +1,5 @@
+model: qwen4-35b-a3b
+weights: gguf-q8_0
+runtime: llamacpp/b12973-rocm
+precision: Q8_0
+label: llama.cpp Q8_0

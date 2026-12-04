@@ -1,0 +1,14 @@
+# TEMPLATE (not run yet) for NVIDIA. Pin the image by digest or version tag before publishing results.
+engine: vllm
+version: vLLM <version>, CUDA
+launch: docker
+image: vllm/vllm-openai:<version>
+requires: {vendor: nvidia}
+weights_format: safetensors
+port: 8000
+health_path: /health
+docker_args: [-e, HF_HUB_OFFLINE=1, -e, HF_MODULES_CACHE=/tmp/hf_modules]
+args: ["{weights}", --served-model-name, "{alias}", --max-model-len, "{ctx_slot}",
+       --gpu-memory-utilization, "0.90", --max-num-seqs, "4", --seed, "42",
+       --no-enable-prefix-caching, --cpu-offload-gb, "0"]
+max_host_anon_gb: 16

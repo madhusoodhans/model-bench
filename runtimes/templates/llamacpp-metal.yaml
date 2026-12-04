@@ -1,0 +1,11 @@
+# TEMPLATE (not run yet) for Apple silicon: llama-server runs natively (brew install llama.cpp, or a release build).
+engine: llamacpp
+version: llama.cpp build <N>, Metal
+launch: native
+command: [llama-server]     # or an absolute path to the binary
+requires: {vendor: apple}
+weights_format: gguf
+health_path: /health
+args: [-m, "{weights}", --alias, "{alias}", -ngl, "999", -fa, "on", -c, "{ctx_slot}", -np, "1",
+       --jinja, --metrics, --host, 127.0.0.1, --port, "{port}"]
+request_extra: {cache_prompt: false}
