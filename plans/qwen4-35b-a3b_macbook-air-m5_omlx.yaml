@@ -1,0 +1,8 @@
+# What to run. `python -m bench run plans/<this file>` runs it and saves results/<date>_<model>_<hardware>_<name>/.
+name: omlx
+title: Qwen4-35B-A3B on MacBook Air M5 (24 GB), oMLX oQ3e + MTP
+hardware: macbook-air-m5
+suite_names: {notes-v1: meeting notes, code-v1: "source code (rich v15.0.0)"}
+contexts: [512, 4096, 8192, 16384]      # oMLX caps this model at 24k context
+runs:
+  - {setup: qwen4-35b-a3b/omlx-oq3e-mtp, suites: [notes-v1, code-v1], color: "#2a78d6"}
