@@ -56,7 +56,7 @@ Qwen4-35B-A3B on MI300X, meeting notes, one user, medians of 3 runs:
    ```
 
    Machine-specific details (host names, home and cache paths, other containers) are removed automatically.
-5. **Add your notes** to the README's Notes section, run `python -m bench index`, and **share** the folder: commit it, or open a pull request to this repo. Rebuilding the folder keeps your notes.
+5. **Add your notes** to the README's Notes section, run `python -m bench index`, and **share** the folder: commit it, or open a pull request to this repo. Rebuilding the folder keeps your notes. [CONTRIBUTING.md](CONTRIBUTING.md) walks through sharing step by step.
 
 ## Setup
 
