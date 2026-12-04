@@ -1,0 +1,12 @@
+name: qwen4-35b-a3b-mi300x
+version: "1.0"
+title: Qwen4-35B-A3B on 1x MI300X, llama.cpp Q8_0 vs BF16
+hardware: mi300x
+suite_names: {notes-v1: meeting notes}
+contexts: [512, 4096, 8192, 16384, 32768, 65536, 131072]
+delete_weights_after: true              # disk holds one ~114 GB model at a time
+runs:
+  - {setup: qwen4-35b-a3b/llamacpp-q8_0, suites: [notes-v1], color: "#e07b28"}
+  - {setup: qwen4-35b-a3b/llamacpp-bf16, suites: [notes-v1], color: "#9a4fc4"}
+compare:
+  - {a: qwen4-35b-a3b/llamacpp-q8_0, b: qwen4-35b-a3b/llamacpp-bf16, metrics: [prefill, decode]}

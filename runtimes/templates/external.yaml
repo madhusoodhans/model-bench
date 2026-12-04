@@ -1,0 +1,8 @@
+# TEMPLATE: benchmark a server you started yourself (Ollama, LM Studio, a remote box ...).
+# bench.py does not start or stop it, so the residency check and server CPU/RAM figures are skipped.
+engine: external
+version: <name and version of the server>
+launch: external
+base_url: http://127.0.0.1:11434
+requires: {}
+health_path: /v1/models

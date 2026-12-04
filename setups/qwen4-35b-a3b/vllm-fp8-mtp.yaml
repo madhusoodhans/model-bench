@@ -1,0 +1,9 @@
+model: qwen4-35b-a3b
+weights: fp8
+runtime: vllm/qwen4-gfx942
+precision: FP8
+label: vLLM FP8 + MTP
+# speculative decoding: speed depends on how predictable the text is, so reports flag it
+like_for_like: false
+speculative: MTP, 3 draft tokens (vLLM recipe setting)
+args: [--speculative-config, '{"method":"mtp","num_speculative_tokens":3,"index_share_for_mtp_iteration":true,"draft_lm_head_quantization":"fp8"}']

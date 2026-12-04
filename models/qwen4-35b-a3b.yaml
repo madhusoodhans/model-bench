@@ -1,0 +1,43 @@
+name: qwen4-35b-a3b
+display: Qwen4-35B-A3B
+hf_id: Qwen/Qwen4-35B-A3B
+architecture: MoE, 35B total, ~3B active per token (8 of 256 experts)
+alias: qwen4-35b-a3b                    # model name the server exposes
+ctx_slot: 133120                        # 128k prompt + generation headroom
+kv_bytes_per_token: 20480               # 10 full-attention layers x K,V x 2 KV heads x 256 dim x BF16
+request_extra: {chat_template_kwargs: {enable_thinking: false}}
+engine_args:                            # model-specific flags per engine; {device} = hardware llamacpp_device
+  vllm: [--language-model-only, --trust-remote-code, --reasoning-parser, qwen4]
+  llamacpp: [--override-tensor, 'per_layer_token_embd\.weight={device},token_embd\.weight={device}']
+                                        # llama.cpp otherwise keeps the 21.8 GB per-layer embedding table on the host
+# Weight sets. active_gb_per_token = bytes read per generated token (8 of 256 experts + all
+# non-expert weights), used for the decode-bandwidth estimate.
+weights:
+  fp8:
+    repo: Qwen/Qwen4-35B-A3B-FP8
+    revision: 4d35041fcd017a5608bd83bb65388757919d029c
+    format: safetensors
+    size_gb: 60.2
+    active_gb_per_token: 8.7
+  bf16:
+    repo: Qwen/Qwen4-35B-A3B
+    revision: 849378c8db0d4537b7c6731738147378729d8920
+    format: safetensors
+    size_gb: 113.6
+    active_gb_per_token: 9.7
+  gguf-q8_0:
+    repo: unsloth/Qwen4-35B-A3B-GGUF
+    revision: 3ef64303abd0e81681d257437fc35d1ab0d49519
+    format: gguf
+    include: Q8_0/*
+    file: Q8_0/Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf
+    size_gb: 60.0
+    active_gb_per_token: 5.2
+  gguf-bf16:
+    repo: unsloth/Qwen4-35B-A3B-GGUF
+    revision: 3ef64303abd0e81681d257437fc35d1ab0d49519
+    format: gguf
+    include: BF16/*
+    file: BF16/Qwen4-35B-A3B-BF16-00001-of-00003.gguf
+    size_gb: 112.8
+    active_gb_per_token: 9.7

@@ -1,0 +1,10 @@
+# TEMPLATE (not run yet) for Apple silicon: pip install mlx-lm. MLX has no /tokenize endpoint, so bench.py
+# needs a tokenizer for prompt sizing: set `tokenizer` in the model's weights entry (an HF repo with tokenizer files).
+engine: mlx
+version: mlx-lm <version>
+launch: native
+command: [mlx_lm.server]
+requires: {vendor: apple}
+weights_format: mlx
+health_path: /v1/models
+args: [--model, "{weights}", --host, 127.0.0.1, --port, "{port}"]

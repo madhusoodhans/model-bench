@@ -1,0 +1,5 @@
+model: qwen4-35b-a3b
+weights: gguf-bf16
+runtime: llamacpp/b12973-rocm
+precision: BF16
+label: llama.cpp BF16
