@@ -298,7 +298,9 @@ def release(study_yaml, force=False):
     (dest / "report").mkdir(exist_ok=True)
     shutil.copy(out / "matrix.csv", dest / "results" / "matrix.csv")
     shutil.copytree(out / "charts", dest / "results" / "charts", dirs_exist_ok=True)
-    shutil.copy(out / "REPORT.md", dest / "report" / "technical-report.md")
+    # the report sits in report/, the charts in results/charts/
+    (dest / "report" / "technical-report.md").write_text(
+        (out / "REPORT.md").read_text().replace("](charts/", "](../results/charts/"))
     write_manifest(dest)
     print(f"released into {dest.relative_to(config.ROOT)}; add a README.md there (see the other versions)")
 

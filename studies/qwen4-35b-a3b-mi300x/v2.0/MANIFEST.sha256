@@ -40,7 +40,7 @@ cf63de04c5189198dbd8725abafcfda822dd021e7994d5d0ca56ce186208dfe1  ./raw/mi300x/q
 f93c67a8fff92b47fa75faacead16f12d1d673e7fbb18e4d9de8c629b2d3cade  ./raw/mi300x/qwen4-35b-a3b/vllm-fp8/notes-v1/20261204-070916/speed.json
 edb0da329d65874c09be7225658293e99345dac1899bdbbe614aa0034afe391a  ./raw/mi300x/qwen4-35b-a3b/vllm-fp8/notes-v1/20261204-070916/summary.json
 702572d84768883d367955640445bc807ab25fc1b66a95c0cd2d0e2e89af26f6  ./report/Qwen4-35B-A3B_MI300X_single-user_report_v2.0.pdf
-4a66e36949c07044de7ab3786302486bd76195c8bc25855335607ce949b969bc  ./report/technical-report.md
+257c2543a596639d0977957196345eed0114acbdbdce60be9833c653a365362c  ./report/technical-report.md
 06b719599598a5c90c8dba7ba958547fecc78288d613fe60da968cee5cc34ae3  ./results/charts/code_decode.png
 0d41d7d296d799e98cb74f1d6702a690db43910131215f93f80ae04a4b2e2ed7  ./results/charts/code_prefill.png
 1e0fc43bbf1e4a89a878c556686fb4ae316ff70d3311fd62d9a5f8211c24c168  ./results/charts/code_ttft.png
