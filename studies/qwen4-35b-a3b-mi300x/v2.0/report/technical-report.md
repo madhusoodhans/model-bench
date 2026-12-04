@@ -79,9 +79,9 @@ Runs marked *v1.0 run, reused* are the earlier llama.cpp meeting-notes measureme
 | llama.cpp BF16 *(v1.0 run, reused)* | 4k | 1,434 | 95.7 | 2.86 | 120.6 | 116.3 | 0.08 | 3.5 | 28 | 1.45 | 14.4 | 79 | 8 | 928 (18%) | 415/482 | 9.10 |
 | llama.cpp BF16 *(v1.0 run, reused)* | 512 | 1,033 | 99.3 | 0.50 | 120.6 | 116.3 | 0.01 | 2.2 | 27 | 1.72 | 15.8 | 86 | 11 | 963 (18%) | 448/485 | 5.62 |
 
-![notes prefill](charts/notes_prefill.png)
-![notes decode](charts/notes_decode.png)
-![notes ttft](charts/notes_ttft.png)
+![notes prefill](../results/charts/notes_prefill.png)
+![notes decode](../results/charts/notes_decode.png)
+![notes ttft](../results/charts/notes_ttft.png)
 
 ## Matrix: source code (v15.0.0)
 
@@ -123,14 +123,14 @@ Runs marked *v1.0 run, reused* are the earlier llama.cpp meeting-notes measureme
 | llama.cpp BF16 | 4k | 1,281 | 95.4 | 3.20 | 120.6 | 116.3 | 0.08 | 3.5 | 29 | 1.41 | 13.9 | 80 | 8 | 925 (17%) | 410/483 | 9.64 |
 | llama.cpp BF16 | 512 | 970 | 99.0 | 0.53 | 120.6 | 116.3 | 0.01 | 2.2 | 28 | 1.74 | 15.4 | 87 | 11 | 960 (18%) | 450/486 | 5.63 |
 
-![code prefill](charts/code_prefill.png)
-![code decode](charts/code_decode.png)
-![code ttft](charts/code_ttft.png)
+![code prefill](../results/charts/code_prefill.png)
+![code decode](../results/charts/code_decode.png)
+![code ttft](../results/charts/code_ttft.png)
 
 ## Decode: notes vs code
 
 Speculative decoding (MTP) accepts more draft tokens on predictable text, so its decode speed can differ by dataset.
 
-![decode notes vs code](charts/decode_notes_vs_code.png)
+![decode notes vs code](../results/charts/decode_notes_vs_code.png)
 
 Notes: GPU/power figures average the whole request (prefill + decode); J/token = request energy / generated tokens (prefill-dominated at long context). KV @ ctx is computed from the model config (20 KiB/token, BF16), not measured; runtimes reserve their own KV pools. Decode bandwidth = weight bytes read per token x decode tok/s. Raw data: matrix.csv and `speed.json` / `env.json` in each run dir.

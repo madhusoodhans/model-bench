@@ -67,8 +67,8 @@ Model: 35B-parameter MoE, 3B active (8 of 256 experts per token), 40 layers (10 
 
 Notes: GPU and power figures are averaged over the whole request (prefill + decode). Decode bandwidth is estimated as weight bytes read per token x decode tok/s. Server RAM = anonymous memory of the server container (page cache excluded); it grows to ~10 GB at long context because llama.cpp keeps a host-RAM prompt cache and linear-attention context checkpoints (`--cache-ram`, default 8 GiB), not weights. Prefill is timed at the client (includes HTTP + first-token latency), so it reads ~5-20% below llama.cpp's own server-side prompt timing at short contexts. J/token = whole-request energy / generated tokens, so at long context it is dominated by prefill. Host RAM used = whole machine (other services included).
 
-![prefill](charts/prefill.png)
-![decode](charts/decode.png)
-![ttft](charts/ttft.png)
+![prefill](../results/charts/prefill.png)
+![decode](../results/charts/decode.png)
+![ttft](../results/charts/ttft.png)
 
 Raw: matrix.csv; per run: `results/qwen4-35b-a3b-llamacpp-q8_0/20261204-054636`, `results/qwen4-35b-a3b-llamacpp-bf16/20261204-055306`
