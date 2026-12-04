@@ -85,10 +85,11 @@ Server images and build recipes are described in the runtime files named under S
 <!-- notes: written by whoever ran the test; kept when the README is rebuilt -->
 A first look at this model on a base fanless laptop: Qwen4-35B-A3B served by oMLX 0.8.5 on a MacBook Air M5 with 24 GB of memory.
 
-- **The model does not fit in memory.** The oQ3e weights are 30.9 GB on a 24 GB machine, so oMLX keeps part of the model on the SSD, and other apps were open during the run. Long-prompt numbers depend on how much memory is free: an unpublished run an hour earlier gave about 700 tok/s prefill and 30.6 tok/s decode at 16k on notes-v1, against 580 and 24.7 here. Read these as typical numbers on a laptop in normal use, not best-case.
-- **Speculative decoding is on.** MTP is on (oMLX model setting), so decode speed depends on how many draft tokens are accepted. That explains the uneven decode curve on code-v1, including about 31 tok/s at 512 tokens but 41 tok/s at 4k.
+- **What is in memory.** The oQ3e weights total 30.9 GB, but 12.8 GB of that is Qwen4's per-layer n-gram embedding table, which is only looked up a few rows per token. The weights used for computation (experts 14.6 GB, other layers 3.5 GB, about 18 GB) fit, and oMLX reported about 17 GB of the model loaded. oMLX's memory limit was 21 GB and other apps were open during the run.
+- **Results vary between runs.** An unpublished run an hour earlier gave about 700 tok/s prefill and 30.6 tok/s decode at 16k on notes-v1, against 580 and 24.7 here, and about 40 tok/s decode on code-v1 at 512 against 31 here. The cause was not tested. Read these as typical numbers on a laptop in normal use, not best-case.
+- **Speculative decoding is on.** MTP is on (oMLX model setting), so decode speed depends on how many draft tokens are accepted. This is the likely reason for the uneven decode curve on code-v1 (about 31 tok/s at 512 tokens but 41 tok/s at 4k): at 512 tokens the function the model chose to refactor is cut off in the prompt, so it writes more new code, which is harder to predict. No run with MTP off was done to confirm this.
 - **No prompts longer than 16k.** oMLX caps this model at 24k context, so 32k and longer were not run.
-- **No power or GPU busy %:** `sudo powermetrics` was not set up. "GPU memory" is system memory in use, which was close to 24 GB throughout.
+- **No power or GPU busy %:** `sudo powermetrics` was not set up. "GPU memory" is system memory in use (all apps, not only oMLX), which was close to 24 GB throughout.
 - **External server:** oMLX was started from its app, not by the harness, so the load time and the model memory after load read 0. Its other settings (KV cache, prefill memory guard) were left at the app's values.
 - Fanless MacBook Air on mains power, default power mode. Each dataset took about 5 minutes, back to back, so later requests may have run warm.
 <!-- end notes -->
