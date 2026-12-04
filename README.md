@@ -105,3 +105,7 @@ Add an entry to `CONFIGS` in `models/qwen4_sweep_profiles.py`, or write a profil
 
 - `suites/v1.json` contains prompts from pratikgx/inkling-2-mini-m5-pro-mac-mini-bench (CC BY 4.0, Pratik Gandhi). The request protocol (temperature 0, seed 42, 256 output tokens, 1 warmup + 3 timed runs) also follows that benchmark. The speed runs use the suite's speed settings and `suites/filler.txt`, which was written for this project.
 - `suites/code-filler.txt` is the `rich/` package of [Textualize/rich](https://github.com/Textualize/rich) v15.0.0 (MIT), built by `scripts/build_code_v1.py`. The license text is included at the end of the file.
+
+## License
+
+MIT, see [LICENSE](LICENSE). Third-party material keeps its own license: `suites/v1.json` prompts are CC BY 4.0 and `suites/code-filler.txt` is MIT (rich), as noted under Credits.
