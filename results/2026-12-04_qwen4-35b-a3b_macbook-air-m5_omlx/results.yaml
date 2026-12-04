@@ -1,0 +1,218 @@
+title: Qwen4-35B-A3B on MacBook Air M5 (24 GB), oMLX oQ3e + MTP
+folder: 2026-12-04_qwen4-35b-a3b_macbook-air-m5_omlx
+run_by: madhusoodhans
+dates:
+- '2026-12-04'
+bench_commits:
+- 592c80a
+hardware:
+- name: macbook-air-m5
+  display: MacBook Air, Apple M5 (24 GB)
+  vendor: apple
+  arch: apple-m5
+  gpus: 1
+  memory_gb: 24
+  unified_memory: true
+  peak_bw_gbs: 153
+models:
+- name: qwen4-35b-a3b
+  display: Qwen4-35B-A3B
+  hf_id: Qwen/Qwen4-35B-A3B
+  architecture: MoE, 35B total, ~3B active per token (8 of 256 experts)
+setups:
+- id: qwen4-35b-a3b/omlx-oq3e-mtp
+  label: oMLX oQ3e + MTP
+  runtime: omlx/app
+  runtime_version: oMLX 0.8.5 (app, started by user)
+  image: null
+  weights:
+    repo: mlx-community/Qwen4-35B-A3B-oQ3e-mtp
+    revision: ef6dc3d4873ef511aa6303ee7975250b15664bff
+    file: null
+    size_gb: 30.9
+  precision: oQ3e
+  like_for_like: false
+  speculative: mtp
+datasets:
+- id: notes-v1
+  description: meeting notes
+  sha256: e191f22f5b3974fcc411c3ef4a24d38264123b4f43cc9bf95305b87125016126
+- id: code-v1
+  description: source code (rich v15.0.0)
+  sha256: 0da0ac42c50733a39faeb34193f5b2b9bf996924aa5c7416dcaf69ca826dc651
+results:
+- setup: qwen4-35b-a3b/omlx-oq3e-mtp
+  dataset: notes-v1
+  hardware: macbook-air-m5
+  run: 20261204-233145
+  reused_from: null
+  fully_on_gpu: null
+  image_id: null
+  load_time_s: 0.0
+  by_prompt_length:
+  - ctx: 16384
+    prompt_tokens: 16384
+    prefill_tps: 579.5
+    ttft_s: 28.27
+    decode_tps: 24.65
+    vram_total_gb: 25.23
+    vram_model_gb: 1.696
+    kv_at_ctx_gb: 0.3355
+    server_ram_gb: 0.0
+    host_ram_used_gb: 25.23
+    server_cpu_cores: null
+    host_cpu_pct: 48.98
+    gpu_busy_pct: null
+    gpu_mem_busy_pct: null
+    est_decode_bw_gbs: null
+    est_decode_bw_pct: null
+    power_avg_w: null
+    power_max_w: null
+    j_per_token: null
+  - ctx: 8192
+    prompt_tokens: 8192
+    prefill_tps: 725.5
+    ttft_s: 11.29
+    decode_tps: 29.94
+    vram_total_gb: 24.91
+    vram_model_gb: 1.384
+    kv_at_ctx_gb: 0.1678
+    server_ram_gb: 0.0
+    host_ram_used_gb: 24.91
+    server_cpu_cores: null
+    host_cpu_pct: 42.38
+    gpu_busy_pct: null
+    gpu_mem_busy_pct: null
+    est_decode_bw_gbs: null
+    est_decode_bw_pct: null
+    power_avg_w: null
+    power_max_w: null
+    j_per_token: null
+  - ctx: 4096
+    prompt_tokens: 4096
+    prefill_tps: 813.9
+    ttft_s: 5.032
+    decode_tps: 40.47
+    vram_total_gb: 24.81
+    vram_model_gb: 1.28
+    kv_at_ctx_gb: 0.08389
+    server_ram_gb: 0.0
+    host_ram_used_gb: 24.81
+    server_cpu_cores: null
+    host_cpu_pct: 40.19
+    gpu_busy_pct: null
+    gpu_mem_busy_pct: null
+    est_decode_bw_gbs: null
+    est_decode_bw_pct: null
+    power_avg_w: null
+    power_max_w: null
+    j_per_token: null
+  - ctx: 512
+    prompt_tokens: 512
+    prefill_tps: 710.0
+    ttft_s: 0.7211
+    decode_tps: 44.76
+    vram_total_gb: 24.41
+    vram_model_gb: 0.8779
+    kv_at_ctx_gb: 0.01049
+    server_ram_gb: 0.0
+    host_ram_used_gb: 24.41
+    server_cpu_cores: null
+    host_cpu_pct: 39.58
+    gpu_busy_pct: null
+    gpu_mem_busy_pct: null
+    est_decode_bw_gbs: null
+    est_decode_bw_pct: null
+    power_avg_w: null
+    power_max_w: null
+    j_per_token: null
+- setup: qwen4-35b-a3b/omlx-oq3e-mtp
+  dataset: code-v1
+  hardware: macbook-air-m5
+  run: 20261204-233650
+  reused_from: null
+  fully_on_gpu: null
+  image_id: null
+  load_time_s: 0.0
+  by_prompt_length:
+  - ctx: 16384
+    prompt_tokens: 16384
+    prefill_tps: 543.6
+    ttft_s: 30.14
+    decode_tps: 31.37
+    vram_total_gb: 25.17
+    vram_model_gb: 1.663
+    kv_at_ctx_gb: 0.3355
+    server_ram_gb: 0.0
+    host_ram_used_gb: 25.18
+    server_cpu_cores: null
+    host_cpu_pct: 18.44
+    gpu_busy_pct: null
+    gpu_mem_busy_pct: null
+    est_decode_bw_gbs: null
+    est_decode_bw_pct: null
+    power_avg_w: null
+    power_max_w: null
+    j_per_token: null
+  - ctx: 8192
+    prompt_tokens: 8192
+    prefill_tps: 444.0
+    ttft_s: 18.45
+    decode_tps: 33.18
+    vram_total_gb: 24.87
+    vram_model_gb: 1.357
+    kv_at_ctx_gb: 0.1678
+    server_ram_gb: 0.0
+    host_ram_used_gb: 24.87
+    server_cpu_cores: null
+    host_cpu_pct: 14.88
+    gpu_busy_pct: null
+    gpu_mem_busy_pct: null
+    est_decode_bw_gbs: null
+    est_decode_bw_pct: null
+    power_avg_w: null
+    power_max_w: null
+    j_per_token: null
+  - ctx: 4096
+    prompt_tokens: 4096
+    prefill_tps: 442.6
+    ttft_s: 9.254
+    decode_tps: 41.21
+    vram_total_gb: 24.79
+    vram_model_gb: 1.283
+    kv_at_ctx_gb: 0.08389
+    server_ram_gb: 0.0
+    host_ram_used_gb: 24.8
+    server_cpu_cores: null
+    host_cpu_pct: 15.46
+    gpu_busy_pct: null
+    gpu_mem_busy_pct: null
+    est_decode_bw_gbs: null
+    est_decode_bw_pct: null
+    power_avg_w: null
+    power_max_w: null
+    j_per_token: null
+  - ctx: 512
+    prompt_tokens: 512
+    prefill_tps: 504.9
+    ttft_s: 1.014
+    decode_tps: 30.87
+    vram_total_gb: 24.54
+    vram_model_gb: 1.025
+    kv_at_ctx_gb: 0.01049
+    server_ram_gb: 0.0
+    host_ram_used_gb: 24.54
+    server_cpu_cores: null
+    host_cpu_pct: 43.28
+    gpu_busy_pct: null
+    gpu_mem_busy_pct: null
+    est_decode_bw_gbs: null
+    est_decode_bw_pct: null
+    power_avg_w: null
+    power_max_w: null
+    j_per_token: null
+findings:
+- '**meeting notes, 16k prompt:** best prefill: **oMLX oQ3e + MTP** (580 tok/s); best decode: **oMLX oQ3e + MTP** (24.7 tok/s);
+  lowest TTFT: **oMLX oQ3e + MTP** (28.27 s).'
+- '**source code (rich v15.0.0), 16k prompt:** best prefill: **oMLX oQ3e + MTP** (544 tok/s); best decode: **oMLX oQ3e + MTP**
+  (31.4 tok/s); lowest TTFT: **oMLX oQ3e + MTP** (30.14 s).'

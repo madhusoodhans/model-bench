@@ -1,0 +1,135 @@
+[23:36:50] run qwen4-35b-a3b/omlx-oq3e-mtp on macbook-air-m5 suite=code-v1 -> runs/macbook-air-m5/qwen4-35b-a3b/omlx-oq3e-mtp/code-v1/20261204-233650 smoke=False
+[23:36:52] GPU memory baseline (other tenants) 23.5 GB
+[23:36:52] starting server: (external server) http://127.0.0.1:8000
+[23:36:52] fully-on-GPU check: {"vram_model_gb": 0.0, "weights_gb": 30.9, "server_ram_anon_gb": 0.0, "server_cgroup_mem_gb": 0.0, "host_ram_used_gb": 23.51, "pass": null, "note": "unified memory"}
+[23:37:01] speed ctx=512 run=0 (warmup) prompt=512 gen=256 pp=449.6 tg=30.29 ttft=1.14s mem=1.0GB
+[23:37:10] speed ctx=512 run=1 prompt=512 gen=256 pp=504.9 tg=33.10 ttft=1.01s mem=1.0GB
+[23:37:20] speed ctx=512 run=2 prompt=512 gen=256 pp=515.3 tg=29.04 ttft=0.99s mem=1.1GB
+[23:37:33] speed ctx=512 run=3 prompt=512 gen=256 pp=130.3 tg=30.87 ttft=3.93s mem=1.0GB
+[23:37:47] speed ctx=4096 run=0 (warmup) prompt=4096 gen=256 pp=589.4 tg=36.30 ttft=6.95s mem=1.2GB
+[23:38:03] speed ctx=4096 run=1 prompt=4096 gen=256 pp=441.4 tg=39.09 ttft=9.28s mem=1.3GB
+[23:38:18] speed ctx=4096 run=2 prompt=4096 gen=256 pp=442.6 tg=42.10 ttft=9.25s mem=1.2GB
+[23:38:33] speed ctx=4096 run=3 prompt=4096 gen=256 pp=506.8 tg=41.21 ttft=8.08s mem=1.3GB
+[23:38:55] speed ctx=8192 run=0 (warmup) prompt=8192 gen=256 pp=597.3 tg=29.62 ttft=13.71s mem=1.3GB
+[23:39:22] speed ctx=8192 run=1 prompt=8192 gen=256 pp=443.4 tg=33.18 ttft=18.48s mem=1.3GB
+[23:39:45] speed ctx=8192 run=2 prompt=8192 gen=256 pp=594.4 tg=29.53 ttft=13.78s mem=1.4GB
+[23:40:11] speed ctx=8192 run=3 prompt=8192 gen=256 pp=444.0 tg=33.47 ttft=18.45s mem=1.4GB
+[23:40:53] speed ctx=16384 run=0 (warmup) prompt=16384 gen=256 pp=490.9 tg=30.10 ttft=33.38s mem=1.6GB
+[23:41:32] speed ctx=16384 run=1 prompt=16384 gen=256 pp=543.6 tg=31.37 ttft=30.14s mem=1.7GB
+[23:42:10] speed ctx=16384 run=2 prompt=16384 gen=256 pp=572.3 tg=29.30 ttft=28.63s mem=1.7GB
+[23:42:51] speed ctx=16384 run=3 prompt=16382 gen=256 pp=508.2 tg=32.73 ttft=32.24s mem=1.5GB
+[23:42:51] SUMMARY {
+ "setup": "qwen4-35b-a3b/omlx-oq3e-mtp",
+ "label": "oMLX oQ3e + MTP",
+ "hardware": "macbook-air-m5",
+ "model": "qwen4-35b-a3b",
+ "suite": "code-v1",
+ "runtime": "oMLX 0.8.5 (app, started by user)",
+ "weights": "mlx-community/Qwen4-35B-A3B-oQ3e-mtp",
+ "precision": "oQ3e",
+ "active_weight_gb_per_token": null,
+ "run_dir": "runs/macbook-air-m5/qwen4-35b-a3b/omlx-oq3e-mtp/code-v1/20261204-233650",
+ "speed": [
+  {
+   "ctx": 512,
+   "prompt_tokens": 512,
+   "prompt_tps": 504.89831040512746,
+   "gen_tps": 30.86982900668517,
+   "gen_spread": 0.13149844037784394,
+   "ttft_s": 1.014065583996853,
+   "peak_vram_gb": 24.536547328,
+   "peak_vram_model_gb": 1.024770048,
+   "power_avg_w": null,
+   "gpu_busy_avg_pct": null,
+   "est_decode_bw_gbs": null,
+   "prompt_tps_client": 504.89831040512746,
+   "gen_tps_client": 30.86982900668517,
+   "power_max_w": null,
+   "j_per_gen_token": null,
+   "gpu_mem_busy_avg_pct": null,
+   "gpu_mem_busy_max_pct": null,
+   "server_cpu_cores": null,
+   "server_cpu_pct_of_host": null,
+   "host_cpu_pct": 43.27854086917283,
+   "server_ram_anon_peak_gb": 0.0,
+   "server_cgroup_mem_peak_gb": 0.0,
+   "host_ram_used_peak_gb": 24.536547328
+  },
+  {
+   "ctx": 4096,
+   "prompt_tokens": 4096,
+   "prompt_tps": 442.61195841659026,
+   "gen_tps": 41.211366359751246,
+   "gen_spread": 0.0731781774299518,
+   "ttft_s": 9.254155750000791,
+   "peak_vram_gb": 24.79448064,
+   "peak_vram_model_gb": 1.28270336,
+   "power_avg_w": null,
+   "gpu_busy_avg_pct": null,
+   "est_decode_bw_gbs": null,
+   "prompt_tps_client": 442.61195841659026,
+   "gen_tps_client": 41.211366359751246,
+   "power_max_w": null,
+   "j_per_gen_token": null,
+   "gpu_mem_busy_avg_pct": null,
+   "gpu_mem_busy_max_pct": null,
+   "server_cpu_cores": null,
+   "server_cpu_pct_of_host": null,
+   "host_cpu_pct": 15.461834711782963,
+   "server_ram_anon_peak_gb": 0.0,
+   "server_cgroup_mem_peak_gb": 0.0,
+   "host_ram_used_peak_gb": 24.795004928
+  },
+  {
+   "ctx": 8192,
+   "prompt_tokens": 8192,
+   "prompt_tps": 444.0097290733359,
+   "gen_tps": 33.18388997114326,
+   "gen_spread": 0.11889306894325415,
+   "ttft_s": 18.450046166999527,
+   "peak_vram_gb": 24.868716544,
+   "peak_vram_model_gb": 1.356939264,
+   "power_avg_w": null,
+   "gpu_busy_avg_pct": null,
+   "est_decode_bw_gbs": null,
+   "prompt_tps_client": 444.0097290733359,
+   "gen_tps_client": 33.18388997114326,
+   "power_max_w": null,
+   "j_per_gen_token": null,
+   "gpu_mem_busy_avg_pct": null,
+   "gpu_mem_busy_max_pct": null,
+   "server_cpu_cores": null,
+   "server_cpu_pct_of_host": null,
+   "host_cpu_pct": 14.881588999233609,
+   "server_ram_anon_peak_gb": 0.0,
+   "server_cgroup_mem_peak_gb": 0.0,
+   "host_ram_used_peak_gb": 24.868716544
+  },
+  {
+   "ctx": 16384,
+   "prompt_tokens": 16384,
+   "prompt_tps": 543.5625917967976,
+   "gen_tps": 31.36956121133486,
+   "gen_spread": 0.10918118130578752,
+   "ttft_s": 30.141882916999748,
+   "peak_vram_gb": 25.17467136,
+   "peak_vram_model_gb": 1.66289408,
+   "power_avg_w": null,
+   "gpu_busy_avg_pct": null,
+   "est_decode_bw_gbs": null,
+   "prompt_tps_client": 543.5625917967976,
+   "gen_tps_client": 31.36956121133486,
+   "power_max_w": null,
+   "j_per_gen_token": null,
+   "gpu_mem_busy_avg_pct": null,
+   "gpu_mem_busy_max_pct": null,
+   "server_cpu_cores": null,
+   "server_cpu_pct_of_host": null,
+   "host_cpu_pct": 18.435505806044894,
+   "server_ram_anon_peak_gb": 0.0,
+   "server_cgroup_mem_peak_gb": 0.0,
+   "host_ram_used_peak_gb": 25.179488256
+  }
+ ]
+}
+[23:42:51] done
