@@ -1,0 +1,30 @@
+{
+  "suite": "code-v1",
+  "version": "1.0",
+  "created": "2026-12-04",
+  "source": {
+    "repo": "https://github.com/Textualize/rich",
+    "tag": "v15.0.0",
+    "commit": "6ac483cbea39cab124dfd3483bba70ffafb71050",
+    "license": "MIT",
+    "file_count": 76,
+    "chars": 795305
+  },
+  "filler_file": "code-filler.txt",
+  "filler_sha256": "218642ee158c7ec5c7455ad61a1c9bc01cf041e216c6c626ec6e5c6e25889b55",
+  "speed": {
+    "contexts": [
+      512,
+      4096,
+      8192,
+      16384,
+      32768,
+      65536,
+      131072
+    ],
+    "gen_tokens": 256,
+    "warmup": 1,
+    "timed_runs": 3,
+    "instruction": "Review the code above. Identify the module that most needs refactoring and write the refactored version of its most complex function, as Python code."
+  }
+}
