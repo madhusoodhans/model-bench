@@ -17,7 +17,7 @@ import requests
 from . import config
 from .client import Client, sized_messages
 from .host import NoStats, host_ram_used
-from .launch import launcher, restart_containers, stop_containers, wait_health
+from .launch import auth_headers, launcher, restart_containers, stop_containers, wait_health
 from .metrics import backend
 from .sampler import Sampler
 
@@ -166,7 +166,7 @@ def run(setup_id, hw_name, suite_name="notes-v1", contexts=None, smoke=False, ke
         env["server_info"] = {}
         for p in ("/props", "/v1/models", "/version"):
             try:
-                r = requests.get(srv.base + p, timeout=10)
+                r = requests.get(srv.base + p, timeout=10, headers=auth_headers())
                 if r.ok:
                     j = r.json()
                     if isinstance(j, dict):
