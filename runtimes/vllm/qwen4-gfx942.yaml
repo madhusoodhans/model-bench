@@ -1,6 +1,6 @@
 # vLLM with Qwen4 support (PR #71659) compiled for gfx942. Build recipe: runtimes/vllm/qwen4-gfx942/
 engine: vllm
-version: vLLM 0.35.0.dev0+qwen4moe.a6e05c4 (PR #71659 built for gfx942 on vllm/vllm-openai-rocm:qwen4), ROCm, AITER on
+version: "vLLM 0.35.0.dev0+qwen4moe.a6e05c4 (PR #71659 built for gfx942 on vllm/vllm-openai-rocm:qwen4), ROCm, AITER on"
 launch: docker              # docker | native | external
 image: vllm-openai-rocm:qwen4-gfx942-local
 requires: {vendor: amd, arch: [gfx942]}

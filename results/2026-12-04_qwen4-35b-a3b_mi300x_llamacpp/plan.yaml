@@ -1,5 +1,4 @@
-name: qwen4-35b-a3b-mi300x
-version: "1.0"
+name: llamacpp                          # last part of the results folder name
 title: Qwen4-35B-A3B on 1x MI300X, llama.cpp Q8_0 vs BF16
 hardware: mi300x
 suite_names: {notes-v1: meeting notes}
@@ -10,3 +9,8 @@ runs:
   - {setup: qwen4-35b-a3b/llamacpp-bf16, suites: [notes-v1], color: "#9a4fc4"}
 compare:
   - {a: qwen4-35b-a3b/llamacpp-q8_0, b: qwen4-35b-a3b/llamacpp-bf16, metrics: [prefill, decode]}
+folder: 2026-12-04_qwen4-35b-a3b_mi300x_llamacpp
+run_by: madhusoodhans
+summary: >-
+  First Qwen4 benchmark on MI300X (published as v1.0). llama.cpp Q8_0 beats BF16 on every measure: at 128k tokens
+  the first token arrives after 29 s vs 95 s, decode is 91 vs 81 tokens/s, GPU memory is 64 vs 116 GB.

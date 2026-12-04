@@ -1,4 +1,4 @@
-"""One benchmark run: a setup on a hardware with one suite -> results/<hw>/<model>/<setup>/<suite>/<run-id>/.
+"""One benchmark run: a setup on a hardware with one suite -> runs/<hw>/<model>/<setup>/<suite>/<run-id>/.
 
 For each prompt length: warmup + timed streaming requests (temperature 0, seed 42, fixed output
 length with EOS ignored); medians go to summary.json. While each request runs, GPU memory, power,
@@ -116,7 +116,7 @@ def run(setup_id, hw_name, suite_name="notes-v1", contexts=None, smoke=False, ke
     spec = config.resolve(setup_id, hw_name, loc)
     suite, filler = load_suite(suite_name)
     run_id = dt.datetime.now().strftime("%Y%m%d-%H%M%S") + ("-smoke" if smoke else "")
-    out = (results or config.ROOT / "results") / spec["hardware"] / spec["model"] / spec["setup_name"] / suite_name / run_id
+    out = (results or config.ROOT / "runs") / spec["hardware"] / spec["model"] / spec["setup_name"] / suite_name / run_id
     out.mkdir(parents=True, exist_ok=True)
     log = Log(out / "run.log")
     log(f"run {setup_id} on {spec['hardware']} suite={suite_name} -> {out.relative_to(config.ROOT)} smoke={smoke}")

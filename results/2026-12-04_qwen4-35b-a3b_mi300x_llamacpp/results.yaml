@@ -1,0 +1,343 @@
+title: Qwen4-35B-A3B on 1x MI300X, llama.cpp Q8_0 vs BF16
+folder: 2026-12-04_qwen4-35b-a3b_mi300x_llamacpp
+run_by: madhusoodhans
+dates:
+- '2026-12-04'
+bench_commits: []
+hardware:
+- name: mi300x
+  display: 1x AMD Instinct MI300X
+  vendor: amd
+  arch: gfx942
+  gpus: 1
+  memory_gb: 192
+  unified_memory: false
+  peak_bw_gbs: 5300
+models:
+- name: qwen4-35b-a3b
+  display: Qwen4-35B-A3B
+  hf_id: Qwen/Qwen4-35B-A3B
+  architecture: MoE, 35B total, ~3B active per token (8 of 256 experts)
+setups:
+- id: qwen4-35b-a3b/llamacpp-q8_0
+  label: llama.cpp Q8_0
+  runtime: llamacpp/b12973-rocm
+  runtime_version: llama.cpp build 12973 (59b716523, official ubuntu-rocm-10.0 release on server-rocm b12949 base), HIP
+  image: ghcr.io/ggml-org/llama.cpp:server-rocm-b12973-local
+  weights:
+    repo: unsloth/Qwen4-35B-A3B-GGUF
+    revision: 3ef64303abd0e81681d257437fc35d1ab0d49519
+    file: Q8_0/Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf
+    size_gb: 60.0
+  precision: Q8_0
+  like_for_like: true
+  speculative: null
+- id: qwen4-35b-a3b/llamacpp-bf16
+  label: llama.cpp BF16
+  runtime: llamacpp/b12973-rocm
+  runtime_version: llama.cpp build 12973 (59b716523, official ubuntu-rocm-10.0 release on server-rocm b12949 base), HIP
+  image: ghcr.io/ggml-org/llama.cpp:server-rocm-b12973-local
+  weights:
+    repo: unsloth/Qwen4-35B-A3B-GGUF
+    revision: 3ef64303abd0e81681d257437fc35d1ab0d49519
+    file: BF16/Qwen4-35B-A3B-BF16-00001-of-00003.gguf
+    size_gb: 112.8
+  precision: BF16
+  like_for_like: true
+  speculative: null
+datasets:
+- id: notes-v1
+  description: meeting notes
+  sha256: e191f22f5b3974fcc411c3ef4a24d38264123b4f43cc9bf95305b87125016126
+results:
+- setup: qwen4-35b-a3b/llamacpp-q8_0
+  dataset: notes-v1
+  hardware: mi300x
+  run: 20261204-054636
+  reused_from: null
+  fully_on_gpu: true
+  image_id: null
+  load_time_s: 9.2
+  by_prompt_length:
+  - ctx: 131072
+    prompt_tokens: 131072
+    prefill_tps: 4459.0
+    ttft_s: 29.4
+    decode_tps: 90.65
+    vram_total_gb: 68.6
+    vram_model_gb: 64.34
+    kv_at_ctx_gb: 2.684
+    server_ram_gb: 9.592
+    host_ram_used_gb: 33.9
+    server_cpu_cores: 1.92
+    host_cpu_pct: 16.39
+    gpu_busy_pct: 95.32
+    gpu_mem_busy_pct: 7.832
+    est_decode_bw_gbs: 471.7
+    est_decode_bw_pct: 8.9
+    power_avg_w: 668.7
+    power_max_w: 727.0
+    j_per_token: 84.32
+  - ctx: 65536
+    prompt_tokens: 65536
+    prefill_tps: 5318.0
+    ttft_s: 12.32
+    decode_tps: 97.89
+    vram_total_gb: 68.6
+    vram_model_gb: 64.34
+    kv_at_ctx_gb: 1.342
+    server_ram_gb: 10.44
+    host_ram_used_gb: 34.79
+    server_cpu_cores: 1.891
+    host_cpu_pct: 16.3
+    gpu_busy_pct: 93.45
+    gpu_mem_busy_pct: 8.56
+    est_decode_bw_gbs: 509.3
+    est_decode_bw_pct: 9.609
+    power_avg_w: 627.5
+    power_max_w: 718.0
+    j_per_token: 36.86
+  - ctx: 32768
+    prompt_tokens: 32768
+    prefill_tps: 5794.0
+    ttft_s: 5.656
+    decode_tps: 102.3
+    vram_total_gb: 68.61
+    vram_model_gb: 64.34
+    kv_at_ctx_gb: 0.6711
+    server_ram_gb: 10.35
+    host_ram_used_gb: 34.98
+    server_cpu_cores: 1.873
+    host_cpu_pct: 16.39
+    gpu_busy_pct: 91.29
+    gpu_mem_busy_pct: 8.732
+    est_decode_bw_gbs: 532.2
+    est_decode_bw_pct: 10.04
+    power_avg_w: 576.1
+    power_max_w: 702.0
+    j_per_token: 18.5
+  - ctx: 16384
+    prompt_tokens: 16384
+    prefill_tps: 6098.0
+    ttft_s: 2.687
+    decode_tps: 105.0
+    vram_total_gb: 68.6
+    vram_model_gb: 64.33
+    kv_at_ctx_gb: 0.3355
+    server_ram_gb: 7.588
+    host_ram_used_gb: 31.95
+    server_cpu_cores: 1.867
+    host_cpu_pct: 16.25
+    gpu_busy_pct: 90.23
+    gpu_mem_busy_pct: 8.423
+    est_decode_bw_gbs: 545.9
+    est_decode_bw_pct: 10.3
+    power_avg_w: 518.5
+    power_max_w: 689.0
+    j_per_token: 10.56
+  - ctx: 8192
+    prompt_tokens: 8192
+    prefill_tps: 5973.0
+    ttft_s: 1.371
+    decode_tps: 108.5
+    vram_total_gb: 68.59
+    vram_model_gb: 64.32
+    kv_at_ctx_gb: 0.1678
+    server_ram_gb: 5.23
+    host_ram_used_gb: 29.6
+    server_cpu_cores: 1.856
+    host_cpu_pct: 16.3
+    gpu_busy_pct: 89.53
+    gpu_mem_busy_pct: 8.105
+    est_decode_bw_gbs: 564.3
+    est_decode_bw_pct: 10.65
+    power_avg_w: 474.3
+    power_max_w: 684.0
+    j_per_token: 7.059
+  - ctx: 4096
+    prompt_tokens: 4096
+    prefill_tps: 5531.0
+    ttft_s: 0.7405
+    decode_tps: 110.0
+    vram_total_gb: 68.58
+    vram_model_gb: 64.32
+    kv_at_ctx_gb: 0.08389
+    server_ram_gb: 3.508
+    host_ram_used_gb: 27.9
+    server_cpu_cores: 1.807
+    host_cpu_pct: 16.19
+    gpu_busy_pct: 88.19
+    gpu_mem_busy_pct: 7.812
+    est_decode_bw_gbs: 571.8
+    est_decode_bw_pct: 10.79
+    power_avg_w: 434.1
+    power_max_w: 677.0
+    j_per_token: 5.441
+  - ctx: 512
+    prompt_tokens: 512
+    prefill_tps: 2779.0
+    ttft_s: 0.1843
+    decode_tps: 115.3
+    vram_total_gb: 68.58
+    vram_model_gb: 64.31
+    kv_at_ctx_gb: 0.01049
+    server_ram_gb: 2.25
+    host_ram_used_gb: 26.6
+    server_cpu_cores: 1.894
+    host_cpu_pct: 16.5
+    gpu_busy_pct: 90.33
+    gpu_mem_busy_pct: 7.667
+    est_decode_bw_gbs: 599.5
+    est_decode_bw_pct: 11.31
+    power_avg_w: 399.1
+    power_max_w: 430.0
+    j_per_token: 3.751
+- setup: qwen4-35b-a3b/llamacpp-bf16
+  dataset: notes-v1
+  hardware: mi300x
+  run: 20261204-055306
+  reused_from: null
+  fully_on_gpu: true
+  image_id: null
+  load_time_s: 21.2
+  by_prompt_length:
+  - ctx: 131072
+    prompt_tokens: 131072
+    prefill_tps: 1386.0
+    ttft_s: 94.55
+    decode_tps: 80.82
+    vram_total_gb: 120.6
+    vram_model_gb: 116.4
+    kv_at_ctx_gb: 2.684
+    server_ram_gb: 9.542
+    host_ram_used_gb: 33.93
+    server_cpu_cores: 1.055
+    host_cpu_pct: 12.1
+    gpu_busy_pct: 72.57
+    gpu_mem_busy_pct: 4.179
+    est_decode_bw_gbs: 784.5
+    est_decode_bw_pct: 14.8
+    power_avg_w: 413.2
+    power_max_w: 525.0
+    j_per_token: 157.9
+  - ctx: 65536
+    prompt_tokens: 65535
+    prefill_tps: 1466.0
+    ttft_s: 44.71
+    decode_tps: 86.42
+    vram_total_gb: 120.6
+    vram_model_gb: 116.4
+    kv_at_ctx_gb: 1.342
+    server_ram_gb: 10.43
+    host_ram_used_gb: 34.74
+    server_cpu_cores: 1.082
+    host_cpu_pct: 12.24
+    gpu_busy_pct: 71.27
+    gpu_mem_busy_pct: 4.515
+    est_decode_bw_gbs: 838.6
+    est_decode_bw_pct: 15.82
+    power_avg_w: 399.7
+    power_max_w: 503.0
+    j_per_token: 74.55
+  - ctx: 32768
+    prompt_tokens: 32768
+    prefill_tps: 1491.0
+    ttft_s: 21.98
+    decode_tps: 89.88
+    vram_total_gb: 120.6
+    vram_model_gb: 116.4
+    kv_at_ctx_gb: 0.6711
+    server_ram_gb: 10.34
+    host_ram_used_gb: 34.75
+    server_cpu_cores: 1.126
+    host_cpu_pct: 12.52
+    gpu_busy_pct: 71.03
+    gpu_mem_busy_pct: 4.888
+    est_decode_bw_gbs: 872.0
+    est_decode_bw_pct: 16.45
+    power_avg_w: 392.3
+    power_max_w: 490.0
+    j_per_token: 38.24
+  - ctx: 16384
+    prompt_tokens: 16384
+    prefill_tps: 1508.0
+    ttft_s: 10.87
+    decode_tps: 91.69
+    vram_total_gb: 120.6
+    vram_model_gb: 116.4
+    kv_at_ctx_gb: 0.3355
+    server_ram_gb: 7.587
+    host_ram_used_gb: 31.92
+    server_cpu_cores: 1.201
+    host_cpu_pct: 12.9
+    gpu_busy_pct: 73.19
+    gpu_mem_busy_pct: 5.681
+    est_decode_bw_gbs: 889.4
+    est_decode_bw_pct: 16.78
+    power_avg_w: 395.4
+    power_max_w: 483.0
+    j_per_token: 21.37
+  - ctx: 8192
+    prompt_tokens: 8192
+    prefill_tps: 1482.0
+    ttft_s: 5.527
+    decode_tps: 94.31
+    vram_total_gb: 120.6
+    vram_model_gb: 116.4
+    kv_at_ctx_gb: 0.1678
+    server_ram_gb: 5.229
+    host_ram_used_gb: 29.56
+    server_cpu_cores: 1.302
+    host_cpu_pct: 13.46
+    gpu_busy_pct: 76.15
+    gpu_mem_busy_pct: 6.714
+    est_decode_bw_gbs: 914.8
+    est_decode_bw_pct: 17.26
+    power_avg_w: 404.8
+    power_max_w: 484.0
+    j_per_token: 13.28
+  - ctx: 4096
+    prompt_tokens: 4096
+    prefill_tps: 1434.0
+    ttft_s: 2.857
+    decode_tps: 95.66
+    vram_total_gb: 120.6
+    vram_model_gb: 116.3
+    kv_at_ctx_gb: 0.08389
+    server_ram_gb: 3.508
+    host_ram_used_gb: 27.82
+    server_cpu_cores: 1.45
+    host_cpu_pct: 14.37
+    gpu_busy_pct: 79.0
+    gpu_mem_busy_pct: 7.964
+    est_decode_bw_gbs: 927.9
+    est_decode_bw_pct: 17.51
+    power_avg_w: 415.0
+    power_max_w: 482.0
+    j_per_token: 9.101
+  - ctx: 512
+    prompt_tokens: 512
+    prefill_tps: 1033.0
+    ttft_s: 0.4955
+    decode_tps: 99.27
+    vram_total_gb: 120.6
+    vram_model_gb: 116.3
+    kv_at_ctx_gb: 0.01049
+    server_ram_gb: 2.25
+    host_ram_used_gb: 26.54
+    server_cpu_cores: 1.722
+    host_cpu_pct: 15.78
+    gpu_busy_pct: 86.38
+    gpu_mem_busy_pct: 10.94
+    est_decode_bw_gbs: 962.8
+    est_decode_bw_pct: 18.17
+    power_avg_w: 448.2
+    power_max_w: 485.0
+    j_per_token: 5.618
+findings:
+- '**meeting notes, 128k prompt:** best prefill: **llama.cpp Q8_0** (4,459 tok/s); best decode: **llama.cpp Q8_0** (90.6 tok/s);
+  lowest TTFT: **llama.cpp Q8_0** (29.40 s).'
+- '**llama.cpp Q8_0 vs llama.cpp BF16, prefill, meeting notes:** 2.69x to 4.04x across prompt lengths (3.22x at 128k, 2.69x
+  at 512).'
+- '**llama.cpp Q8_0 vs llama.cpp BF16, decode, meeting notes:** 1.12x to 1.16x across prompt lengths (1.12x at 128k, 1.16x
+  at 512).'

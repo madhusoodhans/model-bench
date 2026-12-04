@@ -1,5 +1,5 @@
-name: qwen4-35b-a3b-mi300x
-version: "2.0"
+# What to run. `python -m bench run plans/<this file>` runs it and saves results/<date>_<model>_<hardware>_<name>/.
+name: vllm
 title: Qwen4-35B-A3B on 1x MI300X, vLLM vs llama.cpp
 hardware: mi300x
 suite_names: {notes-v1: meeting notes, code-v1: "source code (rich v15.0.0)"}
@@ -9,9 +9,9 @@ runs:
   - {setup: qwen4-35b-a3b/vllm-fp8, suites: [notes-v1, code-v1], color: "#2a78d6"}
   - {setup: qwen4-35b-a3b/vllm-fp8-mtp, suites: [notes-v1, code-v1], color: "#2a78d6", linestyle: "--"}
   - {setup: qwen4-35b-a3b/vllm-bf16, suites: [notes-v1, code-v1], color: "#1baa8a"}
-  # meeting-notes runs for llama.cpp are the v1.0 runs (same image and flags), not re-run
-  - {setup: qwen4-35b-a3b/llamacpp-q8_0, suites: [code-v1], reuse: {notes-v1: "1.0"}, color: "#e07b28"}
-  - {setup: qwen4-35b-a3b/llamacpp-bf16, suites: [code-v1], reuse: {notes-v1: "1.0"}, color: "#9a4fc4"}
+  # llama.cpp meeting-notes runs are taken from another results folder (same image and flags), not re-run
+  - {setup: qwen4-35b-a3b/llamacpp-q8_0, suites: [code-v1], reuse: {notes-v1: 2026-12-04_qwen4-35b-a3b_mi300x_llamacpp}, color: "#e07b28"}
+  - {setup: qwen4-35b-a3b/llamacpp-bf16, suites: [code-v1], reuse: {notes-v1: 2026-12-04_qwen4-35b-a3b_mi300x_llamacpp}, color: "#9a4fc4"}
 compare:
   - {a: qwen4-35b-a3b/vllm-fp8, b: qwen4-35b-a3b/llamacpp-q8_0, metrics: [prefill, decode]}
   - {a: qwen4-35b-a3b/vllm-fp8-mtp, b: qwen4-35b-a3b/vllm-fp8, metrics: [decode]}
