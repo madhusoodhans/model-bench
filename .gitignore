@@ -1,8 +1,8 @@
-results/
-local.yaml
+/results/
+/local.yaml
 __pycache__/
 .venv/
-tools/
+/tools/
 runtimes/llamacpp/b12973-rocm/llama-b12973/
 runtimes/llamacpp/b12973-rocm/*.tgz
 runtimes/vllm/qwen4-gfx942/src/
