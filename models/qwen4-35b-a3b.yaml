@@ -41,3 +41,8 @@ weights:
     file: BF16/Qwen4-35B-A3B-BF16-00001-of-00003.gguf
     size_gb: 112.8
     active_gb_per_token: 9.7
+  mlx-oq3e-mtp:
+    repo: mlx-community/Qwen4-35B-A3B-oQ3e-mtp
+    revision: local
+    format: mlx
+    size_gb: 29.0

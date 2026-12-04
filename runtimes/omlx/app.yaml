@@ -1,0 +1,6 @@
+engine: omlx
+version: oMLX 0.8.5 (app, started by user)
+launch: external
+base_url: http://127.0.0.1:8000
+requires: {}
+health_path: /v1/models

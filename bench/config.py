@@ -127,7 +127,7 @@ def resolve(setup_id, hw_name, loc=None):
         "weights_set": s["weights"], "weights": w, "weights_gb": w.get("size_gb"),
         "active_weight_gb_per_token": w.get("active_gb_per_token"),
         "like_for_like": s.get("like_for_like", True), "speculative": s.get("speculative"),
-        "served_model": values["alias"], "extra_body": extra,
+        "served_model": s.get("served_model", values["alias"]), "extra_body": extra,
         "require_gpu_resident": s.get("require_gpu_resident", not hw.get("unified_memory")),
         "max_host_anon_gb": rt.get("max_host_anon_gb", 6),
         "stop_containers": list(loc.get("stop_containers") or []),

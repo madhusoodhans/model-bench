@@ -1,5 +1,6 @@
 """Streaming OpenAI-compatible chat client with server-side token counting, and prompt sizing."""
 import json
+import os
 import time
 
 import requests
@@ -9,6 +10,8 @@ class Client:
     def __init__(self, base, model, extra, tokenizer=None):
         self.base, self.model, self.extra = base.rstrip("/"), model, extra or {}
         self.s = requests.Session()
+        if os.environ.get("MB_API_KEY"):  # servers that need a key (oMLX, LM Studio ...)
+            self.s.headers["Authorization"] = "Bearer " + os.environ["MB_API_KEY"]
         self.tokenizer_id, self._tok, self._mode = tokenizer, None, None
 
     def count_tokens(self, messages):
