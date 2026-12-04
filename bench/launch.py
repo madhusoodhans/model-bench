@@ -108,6 +108,11 @@ def launcher(srv, log_dir):
     return {"docker": Docker, "native": Native, "external": External}[srv["launch"]](srv, log_dir)
 
 
+def auth_headers():
+    k = os.environ.get("MB_API_KEY")
+    return {"Authorization": "Bearer " + k} if k else {}
+
+
 def wait_health(l, path, timeout=1800):
     t0 = time.time()
     while time.time() - t0 < timeout:
@@ -115,7 +120,7 @@ def wait_health(l, path, timeout=1800):
             full = l.logs()
             raise RuntimeError("server exited:\n" + "\n".join(full.splitlines()[-40:]))
         try:
-            if requests.get(l.base + path, timeout=5).ok:
+            if requests.get(l.base + path, timeout=5, headers=auth_headers()).ok:
                 return
         except Exception:
             pass

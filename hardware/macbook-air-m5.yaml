@@ -1,0 +1,10 @@
+name: macbook-air-m5
+display: MacBook Air, Apple M5 (24 GB)
+vendor: apple
+arch: apple-m5
+gpus: 1
+memory_gb: 24
+unified_memory: true
+peak_bw_gbs: 153
+llamacpp_device: MTL0
+docker_gpu_args: []

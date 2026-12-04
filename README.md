@@ -71,6 +71,8 @@ Weights are downloaded into the Hugging Face cache set in `local.yaml` (default 
 | Apple silicon | native process | the server installed natively (for example `brew install llama.cpp` or `pip install mlx-lm`). GPU power and busy % need passwordless `sudo powermetrics`; without it they stay empty |
 | Anything else | external | a server you start yourself; only speed is measured |
 
+Servers that require an API key (oMLX, LM Studio ...): set `MB_API_KEY` in the environment and every request sends `Authorization: Bearer $MB_API_KEY`. A setup can set `served_model` when the server exposes the model under its own name instead of the model's `alias`.
+
 ## Running
 
 ```bash

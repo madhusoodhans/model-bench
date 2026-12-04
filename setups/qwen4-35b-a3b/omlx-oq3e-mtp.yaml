@@ -1,0 +1,8 @@
+model: qwen4-35b-a3b
+weights: mlx-oq3e-mtp
+runtime: omlx/app
+precision: oQ3e
+label: oMLX oQ3e + MTP
+speculative: mtp
+like_for_like: false
+served_model: Qwen4-35B-A3B-oQ3e-mtp   # model id oMLX exposes
