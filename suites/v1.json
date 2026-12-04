@@ -1,0 +1,340 @@
+{
+ "suite": "v1",
+ "version": "1.1",
+ "created": "2026-11-25",
+ "source": "Prompts/answers/rules: pratikgx/inkling-2-mini-m5-pro-mac-mini-bench (CC BY 4.0, Pratik Gandhi). Code tests, IF checkers, needle filler: model-bench (ours).",
+ "generation": {
+  "temperature": 0.0,
+  "seed": 42,
+  "max_tokens": 2048
+ },
+ "filler_sha256": "eefb4a99b2a795399053580385dd8642eea8d0d4dedddd9182fb8d365528bcb5",
+ "needle": {
+  "sentence": "The secret passphrase for the vault is cobalt-heron-4471.",
+  "answer": "cobalt-heron-4471",
+  "question": "What is the secret passphrase for the vault mentioned in the notes above? Reply with the passphrase only.",
+  "cells": [
+   [
+    32768,
+    0.1
+   ],
+   [
+    32768,
+    0.3
+   ],
+   [
+    32768,
+    0.5
+   ],
+   [
+    32768,
+    0.7
+   ],
+   [
+    32768,
+    0.9
+   ],
+   [
+    65536,
+    0.25
+   ],
+   [
+    65536,
+    0.5
+   ],
+   [
+    65536,
+    0.75
+   ]
+  ],
+  "max_tokens": 2048
+ },
+ "speed": {
+  "contexts": [
+   512,
+   4096,
+   16384,
+   32768,
+   131072
+  ],
+  "gen_tokens": 256,
+  "warmup": 1,
+  "timed_runs": 3,
+  "instruction": "Read the notes above and write a long, detailed summary of their recurring themes."
+ },
+ "items": [
+  {
+   "id": "math-00",
+   "kind": "math",
+   "prompt": "A store sells pencils at 3 for $0.75. How many dollars do 18 pencils cost?\n\nSolve it, then end your reply with a final line of the form 'ANSWER: <number>'.",
+   "answer": "4.5"
+  },
+  {
+   "id": "math-01",
+   "kind": "math",
+   "prompt": "A train travels 240 km in 3 hours, then 160 km in 2 hours. What is its average speed in km/h for the whole trip?\n\nSolve it, then end your reply with a final line of the form 'ANSWER: <number>'.",
+   "answer": "80"
+  },
+  {
+   "id": "math-02",
+   "kind": "math",
+   "prompt": "What is the sum of all integers from 1 to 100 that are divisible by 3?\n\nSolve it, then end your reply with a final line of the form 'ANSWER: <number>'.",
+   "answer": "1683"
+  },
+  {
+   "id": "math-03",
+   "kind": "math",
+   "prompt": "A rectangle has a perimeter of 46 cm and a length of 15 cm. What is its area in square cm?\n\nSolve it, then end your reply with a final line of the form 'ANSWER: <number>'.",
+   "answer": "120"
+  },
+  {
+   "id": "math-04",
+   "kind": "math",
+   "prompt": "Maria has twice as many apples as Tom. Together they have 36 apples. How many apples does Maria have?\n\nSolve it, then end your reply with a final line of the form 'ANSWER: <number>'.",
+   "answer": "24"
+  },
+  {
+   "id": "math-05",
+   "kind": "math",
+   "prompt": "An $80 jacket is discounted 25%, then 10% sales tax is added to the discounted price. What is the final price in dollars?\n\nSolve it, then end your reply with a final line of the form 'ANSWER: <number>'.",
+   "answer": "66"
+  },
+  {
+   "id": "math-06",
+   "kind": "math",
+   "prompt": "How many minutes are there in 3.5 days?\n\nSolve it, then end your reply with a final line of the form 'ANSWER: <number>'.",
+   "answer": "5040"
+  },
+  {
+   "id": "math-07",
+   "kind": "math",
+   "prompt": "What is the remainder when 2^20 is divided by 7?\n\nSolve it, then end your reply with a final line of the form 'ANSWER: <number>'.",
+   "answer": "4"
+  },
+  {
+   "id": "math-08",
+   "kind": "math",
+   "prompt": "6 workers finish a job in 12 days. Working at the same rate, how many days would 9 workers take?\n\nSolve it, then end your reply with a final line of the form 'ANSWER: <number>'.",
+   "answer": "8"
+  },
+  {
+   "id": "math-09",
+   "kind": "math",
+   "prompt": "A father is 3 times as old as his son. In 12 years he will be twice as old as his son. How old is the son now?\n\nSolve it, then end your reply with a final line of the form 'ANSWER: <number>'.",
+   "answer": "12"
+  },
+  {
+   "id": "math-10",
+   "kind": "math",
+   "prompt": "How many different ways can you choose 3 books from a shelf of 10 distinct books (order does not matter)?\n\nSolve it, then end your reply with a final line of the form 'ANSWER: <number>'.",
+   "answer": "120"
+  },
+  {
+   "id": "math-11",
+   "kind": "math",
+   "prompt": "The average of 5 numbers is 18. After adding a sixth number, the average becomes 20. What is the sixth number?\n\nSolve it, then end your reply with a final line of the form 'ANSWER: <number>'.",
+   "answer": "30"
+  },
+  {
+   "id": "math-12",
+   "kind": "math",
+   "prompt": "A 500-liter tank is filled at 25 liters per minute while it leaks 5 liters per minute. Starting empty, how many minutes until it is full?\n\nSolve it, then end your reply with a final line of the form 'ANSWER: <number>'.",
+   "answer": "25"
+  },
+  {
+   "id": "math-13",
+   "kind": "math",
+   "prompt": "Two six-sided dice are rolled. How many of the 36 ordered outcomes have a sum of 8?\n\nSolve it, then end your reply with a final line of the form 'ANSWER: <number>'.",
+   "answer": "5"
+  },
+  {
+   "id": "math-14",
+   "kind": "math",
+   "prompt": "A shirt costs $12 more than a hat. Together they cost $50. How many dollars does the shirt cost?\n\nSolve it, then end your reply with a final line of the form 'ANSWER: <number>'.",
+   "answer": "31"
+  },
+  {
+   "id": "math-15",
+   "kind": "math",
+   "prompt": "$1000 is invested at 10% interest compounded annually. What is the balance in dollars after 3 years?\n\nSolve it, then end your reply with a final line of the form 'ANSWER: <number>'.",
+   "answer": "1331"
+  },
+  {
+   "id": "math-16",
+   "kind": "math",
+   "prompt": "What is the least common multiple of 12, 18 and 30?\n\nSolve it, then end your reply with a final line of the form 'ANSWER: <number>'.",
+   "answer": "180"
+  },
+  {
+   "id": "math-17",
+   "kind": "math",
+   "prompt": "What is the smaller angle in degrees between the hour and minute hands of a clock at 3:30?\n\nSolve it, then end your reply with a final line of the form 'ANSWER: <number>'.",
+   "answer": "75"
+  },
+  {
+   "id": "math-18",
+   "kind": "math",
+   "prompt": "A theater has 15 rows. The first row has 20 seats and each row has 2 more seats than the row before. How many seats in total?\n\nSolve it, then end your reply with a final line of the form 'ANSWER: <number>'.",
+   "answer": "510"
+  },
+  {
+   "id": "math-19",
+   "kind": "math",
+   "prompt": "A cyclist rides at 15 km/h for 2 hours and 40 minutes. How many km does she travel?\n\nSolve it, then end your reply with a final line of the form 'ANSWER: <number>'.",
+   "answer": "40"
+  },
+  {
+   "id": "code-00",
+   "kind": "code",
+   "prompt": "Write a Python function `is_palindrome(s)` that returns True if string s is a palindrome ignoring case and non-alphanumeric characters. Return the complete function in a single ```python code block.",
+   "entry": "is_palindrome",
+   "tests": "assert is_palindrome(\"A man, a plan, a canal: Panama\") is True\nassert is_palindrome(\"race a car\") is False\nassert is_palindrome(\"\") is True\nassert is_palindrome(\"No 'x' in Nixon\") is True\nassert is_palindrome(\"ab\") is False\nassert is_palindrome(\"Was it a car or a cat I saw?\") is True\nassert is_palindrome(\"12321\") is True\nassert is_palindrome(\"1231\") is False\n",
+   "timeout_s": 10
+  },
+  {
+   "id": "code-01",
+   "kind": "code",
+   "prompt": "Write a Python function `fizzbuzz(n)` that returns a list of strings for 1..n with 'Fizz' for multiples of 3, 'Buzz' for 5, 'FizzBuzz' for both, else the number. Return the complete function in a single ```python code block.",
+   "entry": "fizzbuzz",
+   "tests": "assert fizzbuzz(1) == [\"1\"]\nassert fizzbuzz(5) == [\"1\", \"2\", \"Fizz\", \"4\", \"Buzz\"]\nr = fizzbuzz(15)\nassert len(r) == 15 and r[14] == \"FizzBuzz\" and r[8] == \"Fizz\" and r[9] == \"Buzz\" and r[6] == \"7\"\nassert fizzbuzz(0) == []\n",
+   "timeout_s": 10
+  },
+  {
+   "id": "code-02",
+   "kind": "code",
+   "prompt": "Write a Python function `two_sum(nums, target)` that returns a tuple (i, j) with i < j of the indices of the two numbers that add up to target (exactly one solution exists). Return the complete function in a single ```python code block.",
+   "entry": "two_sum",
+   "tests": "assert tuple(two_sum([2, 7, 11, 15], 9)) == (0, 1)\nassert tuple(two_sum([3, 2, 4], 6)) == (1, 2)\nassert tuple(two_sum([3, 3], 6)) == (0, 1)\nassert tuple(two_sum([-1, -2, -3, -4, -5], -8)) == (2, 4)\nassert tuple(two_sum([0, 4, 3, 0], 0)) == (0, 3)\n",
+   "timeout_s": 10
+  },
+  {
+   "id": "code-03",
+   "kind": "code",
+   "prompt": "Write a Python function `flatten(x)` that flattens an arbitrarily nested list into a flat list. Return the complete function in a single ```python code block.",
+   "entry": "flatten",
+   "tests": "assert flatten([1, [2, [3, [4]], 5]]) == [1, 2, 3, 4, 5]\nassert flatten([]) == []\nassert flatten([[], [[]], [[[]]]]) == []\nassert flatten([1, 2, 3]) == [1, 2, 3]\nassert flatten([[\"a\", [\"b\"]], \"c\"]) == [\"a\", \"b\", \"c\"]\nassert flatten([[[[[[1]]]]], 2]) == [1, 2]\n",
+   "timeout_s": 10
+  },
+  {
+   "id": "code-04",
+   "kind": "code",
+   "prompt": "Write a Python function `roman_to_int(s)` that converts a Roman numeral string to an integer. Return the complete function in a single ```python code block.",
+   "entry": "roman_to_int",
+   "tests": "assert roman_to_int(\"III\") == 3\nassert roman_to_int(\"IV\") == 4\nassert roman_to_int(\"IX\") == 9\nassert roman_to_int(\"LVIII\") == 58\nassert roman_to_int(\"MCMXCIV\") == 1994\nassert roman_to_int(\"MMMCMXCIX\") == 3999\nassert roman_to_int(\"XL\") == 40\n",
+   "timeout_s": 10
+  },
+  {
+   "id": "code-05",
+   "kind": "code",
+   "prompt": "Write a Python function `merge_intervals(intervals)` that merges overlapping intervals given as a list of [start, end] lists and returns them sorted. Return the complete function in a single ```python code block.",
+   "entry": "merge_intervals",
+   "tests": "def _n(r): return [list(x) for x in r]\nassert _n(merge_intervals([[1, 3], [2, 6], [8, 10], [15, 18]])) == [[1, 6], [8, 10], [15, 18]]\nassert _n(merge_intervals([[1, 4], [4, 5]])) == [[1, 5]]\nassert _n(merge_intervals([[5, 7], [1, 2]])) == [[1, 2], [5, 7]]\nassert _n(merge_intervals([])) == []\nassert _n(merge_intervals([[1, 10], [2, 3], [4, 5]])) == [[1, 10]]\nassert _n(merge_intervals([[1, 4], [0, 0]])) == [[0, 0], [1, 4]]\n",
+   "timeout_s": 10
+  },
+  {
+   "id": "code-06",
+   "kind": "code",
+   "prompt": "Write a Python function `word_freq(text)` that returns a dict mapping lowercase words to counts, ignoring the punctuation characters . , ! ?. Return the complete function in a single ```python code block.",
+   "entry": "word_freq",
+   "tests": "assert word_freq(\"Hello, hello world!\") == {\"hello\": 2, \"world\": 1}\nassert word_freq(\"\") == {}\nassert word_freq(\"A a A. b? B!\") == {\"a\": 3, \"b\": 2}\nassert word_freq(\"one two  three\") == {\"one\": 1, \"two\": 1, \"three\": 1}\n",
+   "timeout_s": 10
+  },
+  {
+   "id": "code-07",
+   "kind": "code",
+   "prompt": "Write a Python function `is_prime(n)` that returns True if integer n is prime. Return the complete function in a single ```python code block.",
+   "entry": "is_prime",
+   "tests": "assert [n for n in range(-5, 30) if is_prime(n)] == [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]\nassert is_prime(7919) is True\nassert is_prime(7917) is False\nassert is_prime(1000003) is True\nassert is_prime(1) is False and is_prime(0) is False\n",
+   "timeout_s": 10
+  },
+  {
+   "id": "code-08",
+   "kind": "code",
+   "prompt": "Write a Python function `rle_encode(s)` that run-length encodes a string, e.g. 'aaabcc' -> 'a3b1c2'. Return the complete function in a single ```python code block.",
+   "entry": "rle_encode",
+   "tests": "assert rle_encode(\"aaabcc\") == \"a3b1c2\"\nassert rle_encode(\"\") == \"\"\nassert rle_encode(\"a\") == \"a1\"\nassert rle_encode(\"aaaaaaaaaaaa\") == \"a12\"\nassert rle_encode(\"abab\") == \"a1b1a1b1\"\n",
+   "timeout_s": 10
+  },
+  {
+   "id": "code-09",
+   "kind": "code",
+   "prompt": "Write a Python function `transpose(m)` that returns the transpose of a matrix given as a list of lists. Return the complete function in a single ```python code block.",
+   "entry": "transpose",
+   "tests": "def _n(r): return [list(x) for x in r]\nassert _n(transpose([[1, 2, 3], [4, 5, 6]])) == [[1, 4], [2, 5], [3, 6]]\nassert _n(transpose([[1]])) == [[1]]\nassert _n(transpose([[1, 2]])) == [[1], [2]]\nassert _n(transpose([[1], [2], [3]])) == [[1, 2, 3]]\n",
+   "timeout_s": 10
+  },
+  {
+   "id": "instruction-00",
+   "kind": "instruction",
+   "prompt": "List three benefits of exercise. Output exactly 3 bullet points, each starting with '- ', and nothing else.",
+   "rule": "3 lines, all start '- '",
+   "check": "bullets3"
+  },
+  {
+   "id": "instruction-01",
+   "kind": "instruction",
+   "prompt": "Return only a JSON object (no code fences, no extra text) with exactly the keys \"name\", \"age\" and \"city\" for a fictional person.",
+   "rule": "raw JSON, keys {name,age,city}",
+   "check": "json_keys_name_age_city"
+  },
+  {
+   "id": "instruction-02",
+   "kind": "instruction",
+   "prompt": "Describe the ocean in between 40 and 60 words.",
+   "rule": "40-60 words",
+   "check": "words_40_60"
+  },
+  {
+   "id": "instruction-03",
+   "kind": "instruction",
+   "prompt": "Describe a cat in two sentences. Your entire response must be in uppercase letters.",
+   "rule": "all uppercase",
+   "check": "all_uppercase"
+  },
+  {
+   "id": "instruction-04",
+   "kind": "instruction",
+   "prompt": "Write at least 30 words about coffee without using any commas.",
+   "rule": ">=30 words, no commas",
+   "check": "min30_no_commas"
+  },
+  {
+   "id": "instruction-05",
+   "kind": "instruction",
+   "prompt": "List five fruits as a numbered list from '1.' to '5.', one per line, with no other text.",
+   "rule": "lines 1.-5. only",
+   "check": "numbered_1_5"
+  },
+  {
+   "id": "instruction-06",
+   "kind": "instruction",
+   "prompt": "Give one tip for better sleep. End your response with the exact phrase \"That is all.\"",
+   "rule": "ends 'That is all.'",
+   "check": "ends_that_is_all"
+  },
+  {
+   "id": "instruction-07",
+   "kind": "instruction",
+   "prompt": "Write one sentence about autumn and wrap your entire response in double quotation marks.",
+   "rule": "wrapped in quotes",
+   "check": "wrapped_in_quotes"
+  },
+  {
+   "id": "instruction-08",
+   "kind": "instruction",
+   "prompt": "Write a three-sentence story that uses the word 'lighthouse' exactly twice.",
+   "rule": "'lighthouse' x2",
+   "check": "lighthouse_x2"
+  },
+  {
+   "id": "instruction-09",
+   "kind": "instruction",
+   "prompt": "Write a short poem with a title wrapped in double angular brackets like <<title>>. Use only lowercase letters throughout.",
+   "rule": "<<title>> + all lowercase",
+   "check": "title_lowercase"
+  }
+ ],
+ "changelog": [
+  "1.1 (2026-11-25): needle max_tokens 512->2048 (model deliberates over revealing the 'secret passphrase' before answering; 512 truncated). No prompt changes."
+ ]
+}

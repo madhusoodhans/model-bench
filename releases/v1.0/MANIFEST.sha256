@@ -1,0 +1,16 @@
+bdbcbe5dc95c64b2360f1b3385db97191ed9c2fd9d37d1b918bfe349e5299d9c  ./README.md
+19dc9c3e015f0f312b6568cae4adb6e8b46d845e45cfec962ef05cf955188041  ./evidence/vllm-gfx950-only/vllm-fp8-startup-crash.log
+52199b58bf80c485509043f4dba18d10b52a52c2b4e3e7b067ac961cf966c37f  ./raw/qwen4-35b-a3b-llamacpp-bf16/20261204-055306/env.json
+2954bd65341e14317b381885f1bd107d6e08643a1d423d20dae9949d9593871a  ./raw/qwen4-35b-a3b-llamacpp-bf16/20261204-055306/run.log
+a06fe3a2e085b3bc1443a06073aa716a5ab74d0bc3892160fa681635ee11b910  ./raw/qwen4-35b-a3b-llamacpp-bf16/20261204-055306/speed.json
+5518680f3b9ed6ef1a6ce328a81030fab2dbfd1db50c1f533c52b68890228a6b  ./raw/qwen4-35b-a3b-llamacpp-bf16/20261204-055306/summary.json
+51816c537d49fdec877ec0a717117707c1f327acae2990afe6732108883cc604  ./raw/qwen4-35b-a3b-llamacpp-q8_0/20261204-054636/env.json
+bd93e5fbe67a8550de08cc427d7134532fa720ce0d85bd03e10ff1c4e4e5057c  ./raw/qwen4-35b-a3b-llamacpp-q8_0/20261204-054636/run.log
+f87603c605de3b82d30aa5b8257be45837f2956bbced61c4a4b958b387b0e33a  ./raw/qwen4-35b-a3b-llamacpp-q8_0/20261204-054636/speed.json
+777fc39e66cfb126895c4ac7a31e2b0112e7b6206da3b8d7af82e2769471ed12  ./raw/qwen4-35b-a3b-llamacpp-q8_0/20261204-054636/summary.json
+dd8bef4f4cf1541bb9f3d5f2e25108c9c73633f7e6ecd9a0c920385da82cbece  ./report/Qwen4-35B-A3B_MI300X_single-user_report_v1.0.pdf
+1bbed1520c0bf4b4ff51117c572a68fc0048fd67fd7a14b2f58d4512b9c7b2d3  ./report/technical-report.md
+1c5138a13915fc16dc23a4555ce917158e04022f9fe72516533118e8eb720203  ./results/charts/decode.png
+7cd37c89ed381742168c617a7e629e720d266bb1ae269b6c3a5a1fc730c4076b  ./results/charts/prefill.png
+f56fd8bdce64334bbef39f073efce992e99dcdca28cbfc97ee37058b5d880f41  ./results/charts/ttft.png
+e2054c1d0cbf5cf03e2bcdd1136360b8b091b55beb05ba2f8e025a7f190c4acb  ./results/matrix.csv
