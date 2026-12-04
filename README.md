@@ -2,17 +2,18 @@
 
 A single-user speed benchmark for LLM servers that speak the OpenAI chat API, such as vLLM, llama.cpp and MLX. It starts the server, sends prompts from 512 to 128k tokens, and records prefill and decode speed, time to first token, GPU memory, power and CPU/RAM use. On GPUs with their own memory, it first checks that every weight is in GPU memory.
 
-It is built to compare many models across many machines: AMD and NVIDIA GPUs, Apple silicon Macs and others. Each machine, server build, model and dataset is described once in a small YAML file, and every result records exactly which ones it used.
+It is made for comparing many models on many machines: AMD and NVIDIA GPUs, Apple silicon Macs and others. Every benchmark test produces one **results folder** with a README that describes it, so results from different people and machines can be shared side by side.
 
-## Published results
+## Results
 
-| Study | Hardware | Model | Latest |
+| Results folder | Machine | Model | What it compares |
 | --- | --- | --- | --- |
-| [qwen4-35b-a3b-mi300x](studies/qwen4-35b-a3b-mi300x/) | 1x AMD Instinct MI300X | Qwen4-35B-A3B | [v2.0](studies/qwen4-35b-a3b-mi300x/v2.0/): vLLM FP8 / FP8 + MTP / BF16 vs llama.cpp Q8_0 / BF16 |
+| [2026-12-04_qwen4-35b-a3b_mi300x_vllm](results/2026-12-04_qwen4-35b-a3b_mi300x_vllm/) | 1x AMD Instinct MI300X | Qwen4-35B-A3B | vLLM FP8 / FP8 + MTP / BF16 vs llama.cpp Q8_0 / BF16, meeting notes and source code |
+| [2026-12-04_qwen4-35b-a3b_mi300x_llamacpp](results/2026-12-04_qwen4-35b-a3b_mi300x_llamacpp/) | 1x AMD Instinct MI300X | Qwen4-35B-A3B | llama.cpp Q8_0 vs BF16, meeting notes |
 
-[`index.csv`](index.csv) has every published number in one table: one row per study, hardware, model, setup, dataset and prompt length.
+[`index.csv`](index.csv) has every number from every results folder in one table: one row per folder, machine, setup, dataset and prompt length.
 
-Highlights from Qwen4-35B-A3B on MI300X (meeting notes, one user, medians of 3 runs):
+Qwen4-35B-A3B on MI300X, meeting notes, one user, medians of 3 runs:
 
 | Setup | Time to first token, 512 / 32k / 128k | Decode tokens/s, 512 / 128k | Prefill tokens/s @ 128k |
 | --- | --- | --- | --- |
@@ -24,86 +25,83 @@ Highlights from Qwen4-35B-A3B on MI300X (meeting notes, one user, medians of 3 r
 
 ¹ Speculative decoding with multi-token prediction (3 draft tokens). Its speed depends on how predictable the text is, so it is not a like-for-like comparison with the other rows.
 
-![Decode speed by prompt length, meeting notes](studies/qwen4-35b-a3b-mi300x/v2.0/results/charts/notes_decode.png)
+![Decode speed by prompt length, meeting notes](results/2026-12-04_qwen4-35b-a3b_mi300x_vllm/charts/notes-v1_decode.png)
 
-## How it is organised
+## How it works
 
-A benchmark run combines four parts, each described in its own YAML file:
+1. **Set up the configs** for your machine and what you want to test. Each is a small YAML file, written once and reused:
 
-| Folder | One file per | Holds |
-| --- | --- | --- |
-| `hardware/` | machine type | vendor (picks the metrics backend), GPU arch, memory, peak bandwidth, Docker GPU flags |
-| `runtimes/<engine>/` | server build | Docker image or native command, version, default flags, port; which vendor/arch it runs on |
-| `models/` | model | pinned weight sets (repo, revision, size), model-specific flags per engine, request extras such as thinking off |
-| `suites/<name>/` | dataset | frozen prompt text plus its checksum, prompt lengths, output length, repetitions |
+   | Folder | One file per | Holds |
+   | --- | --- | --- |
+   | `hardware/` | machine type | GPU vendor and chip, memory, peak bandwidth, Docker GPU flags |
+   | `runtimes/<engine>/` | server build | Docker image or local command, version, default flags |
+   | `models/` | model | exact weight versions to download, model-specific flags |
+   | `setups/<model>/` | configuration to test | a model + one of its weight sets + a runtime |
+   | `suites/<name>/` | dataset | frozen prompt text with a checksum, prompt lengths, repetitions |
 
-A **setup** (`setups/<model>/<name>.yaml`) picks a model, one of its weight sets and a runtime, plus any extra flags. A **study** (`studies/<name>/v<version>/study.yaml`) lists the setups, datasets and hardware to compare. Once released, a study version is frozen with its raw data.
+2. **Write a plan** in `plans/`: which setups to run on which datasets and machine. Copying an existing plan is the easiest start.
+3. **Run it:** `python -m bench run plans/<plan>.yaml`. Each run's scratch output goes to `runs/`, which is not uploaded.
+4. **Get a results folder.** At the end, the run creates `results/<date>_<model>_<hardware>_<name>/`:
 
-```
-bench/            the harness (python -m bench ...)
-  metrics/        GPU metrics per vendor: amd, nvidia, apple, none
-hardware/         mi300x.yaml; templates/ for NVIDIA H100 and Apple M4 Max
-runtimes/         vllm/qwen4-gfx942.yaml, llamacpp/b12973-rocm.yaml (+ build recipes);
-                  templates/ for vLLM CUDA, llama.cpp CUDA and Metal, MLX, external servers
-models/           qwen4-35b-a3b.yaml
-setups/           qwen4-35b-a3b/{vllm-fp8, vllm-fp8-mtp, vllm-bf16, llamacpp-q8_0, llamacpp-bf16}.yaml
-suites/           notes-v1/ (meeting notes), code-v1/ (rich source code)
-studies/          <study>/v<version>/: study.yaml, report/, results/, raw/, MANIFEST.sha256
-results/          your own runs, not tracked by git:
-                  results/<hardware>/<model>/<setup>/<suite>/<run-id>/
-index.csv         every published number, rebuilt by `python -m bench index`
-local.yaml        this machine's settings, not tracked (copy local.example.yaml)
-```
+   ```
+   README.md      the test described for people: machine, model, setups, datasets,
+                  findings, result tables, charts, checks, how to rerun, and a Notes
+                  section for you to fill in
+   results.yaml   the same information for scripts
+   matrix.csv     every measured column for every prompt length
+   plan.yaml      the plan that was run
+   charts/        prefill, decode and time to first token per dataset
+   raw/           per-request data of every run used
+   MANIFEST.sha256
+   ```
+
+   Machine-specific details (host names, home and cache paths, other containers) are removed automatically.
+5. **Add your notes** to the README's Notes section, run `python -m bench index`, and **share** the folder: commit it, or open a pull request to this repo. Rebuilding the folder keeps your notes.
 
 ## Setup
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-cp local.example.yaml local.yaml   # set hardware, HF cache, port
+cp local.example.yaml local.yaml   # set your hardware name, HF cache folder, port
 ```
 
-Weights are downloaded into the Hugging Face cache set in `local.yaml` (default `~/.cache/huggingface`). Downloads use the `hf` CLI if it is installed, otherwise a throwaway container.
-
-| Machine | Server launch | What you need |
+| Machine | How the server runs | What you need |
 | --- | --- | --- |
 | AMD (ROCm) | Docker | Docker; GPU metrics come from the amdgpu sysfs files |
 | NVIDIA | Docker | Docker with the NVIDIA Container Toolkit; `pip install nvidia-ml-py` for faster metrics (otherwise `nvidia-smi`) |
-| Apple silicon | native process | the server installed natively (for example `brew install llama.cpp` or `pip install mlx-lm`). GPU power and busy % need passwordless `sudo powermetrics`; without it they stay empty |
+| Apple silicon | local process | the server installed locally (for example `brew install llama.cpp` or `pip install mlx-lm`). GPU power and busy % need passwordless `sudo powermetrics`; without it they stay empty |
 | Anything else | external | a server you start yourself; only speed is measured |
 
 Servers that require an API key (oMLX, LM Studio ...): set `MB_API_KEY` in the environment and every request sends `Authorization: Bearer $MB_API_KEY`. A setup can set `served_model` when the server exposes the model under its own name instead of the model's `alias`.
 
-## Running
+For a machine type or server that isn't here yet, copy a file from `hardware/templates/` or `runtimes/templates/` and fill it in. Pin exact versions, because these files are the record of what was run. Weights download into the Hugging Face cache set in `local.yaml`, using the `hf` CLI if installed or a throwaway container otherwise.
+
+## Commands
 
 ```bash
-python -m bench show  --setup qwen4-35b-a3b/vllm-fp8           # resolved server command; starts nothing
-python -m bench weights get --setup qwen4-35b-a3b/vllm-fp8
-python -m bench run   --setup qwen4-35b-a3b/vllm-fp8 --smoke   # one 512-token request: checks the setup
-python -m bench run   --setup qwen4-35b-a3b/vllm-fp8 --suite code-v1
-python -m bench sweep studies/qwen4-35b-a3b-mi300x/v2.0/study.yaml   # this machine's share of a study, then the report
-python -m bench report studies/qwen4-35b-a3b-mi300x/v2.0/study.yaml  # -> results/reports/<study>/v<version>/
-python -m bench release studies/<study>/v<version>/study.yaml        # freeze runs + report into the study folder
-python -m bench index                                               # rebuild index.csv
+python -m bench run plans/qwen4-35b-a3b_mi300x_vllm.yaml          # run a plan, save a results folder
+python -m bench try --setup qwen4-35b-a3b/vllm-fp8 --smoke        # quick check of one setup (stays in runs/)
+python -m bench try --setup qwen4-35b-a3b/vllm-fp8 --suite code-v1
+python -m bench show --setup qwen4-35b-a3b/vllm-fp8               # print the server command; starts nothing
+python -m bench weights get --setup qwen4-35b-a3b/vllm-fp8        # or: weights rm
+python -m bench save plans/<plan>.yaml --force                    # (re)make a results folder from runs/
+python -m bench rebuild results/<folder>                          # regenerate README, charts, results.yaml from raw/
+python -m bench index                                             # rebuild index.csv from all results folders
 ```
 
-`--hardware` defaults to the value in `local.yaml`. Runs that combine a runtime and hardware that don't fit together, such as a ROCm image on an NVIDIA machine, are refused before anything starts.
+`--hardware` defaults to the value in `local.yaml`. A runtime paired with hardware it doesn't fit, such as a ROCm image on an NVIDIA machine, is refused before anything starts.
 
-## Adding things
+## Comparing across machines
 
-- **A new machine:** copy a file from `hardware/templates/` to `hardware/<name>.yaml` and set memory, peak bandwidth and Docker GPU flags. A new GPU vendor also needs a `bench/metrics/<vendor>.py` with the same five functions as `amd.py`.
-- **A new server build:** add `runtimes/<engine>/<build>.yaml`, starting from `runtimes/templates/`. Pin the image tag or version, because the file is the record of what was run. Put the build recipe, if any, in a folder of the same name.
-- **A new model:** add `models/<model>.yaml` with pinned weight sets: repo, revision, size, the GGUF file for llama.cpp, and the active GB per token if you want the bandwidth estimate. Then add one `setups/<model>/<name>.yaml` per configuration to test.
-- **A new comparison:** add `studies/<name>/v1.0/study.yaml` listing setups, suites and hardware. A study can span machines: give each run its own `hardware`, run `bench sweep` on each machine, collect the `results/` folders in one checkout, then `bench report` and `bench release`. Write the release README by hand, using the existing ones as a model.
-- **A new dataset:** add `suites/<name>/` with `suite.json` and its text file, and never edit it after the first published run. A changed dataset gets a new name, such as `notes-v2`.
+A plan can use runs from another results folder: `reuse: {notes-v1: <folder>}` on a setup takes that dataset's run from the named folder instead of running it again. That way a new machine's results can be compared with published ones in one README. `index.csv` lines up all folders anyway.
 
 ## How a run works
 
-1. **Frozen inputs.** The suite text is checksum-verified, so every setup on every machine reads exactly the same text.
-2. **Server start.** Containers listed in `local.yaml`'s `stop_containers` are stopped. The server starts in Docker, as a native process, or not at all (external), and the harness waits for its health endpoint.
-3. **GPU-residency check.** On GPUs with their own memory, the memory the server uses must be at least 95% of the weight size, and the server must hold little host RAM (`max_host_anon_gb`). This catches runtimes that quietly leave tensors in host memory. llama.cpp does this with Qwen4's 21.8 GB per-layer embedding table unless it gets `--lazy-mode off` and `--override-tensor ...`. The check is skipped on unified-memory machines and external servers, and the run records that it was skipped.
-4. **Sweep.** For each prompt length, the text is cut so the templated prompt is the largest that fits. Token counts come from the server's `/tokenize`, or from a local tokenizer for servers without one. A random tag at the top defeats prefix caching. Each length gets 1 warmup and 3 timed streaming requests: temperature 0, seed 42, thinking off, 256 output tokens with EOS ignored.
+1. **Frozen inputs.** The dataset text is checksum-verified, so every setup on every machine reads exactly the same text.
+2. **Server start.** Containers listed in `local.yaml`'s `stop_containers` are stopped. The server starts in Docker, as a local process, or not at all (external), and the harness waits for its health endpoint.
+3. **GPU-memory check.** On GPUs with their own memory, the memory the server uses must be at least 95% of the weight size, and the server must hold little host RAM. This catches runtimes that quietly leave tensors in host memory. The check is skipped on Macs (shared memory) and external servers, and the README says so.
+4. **Sweep.** For each prompt length, the text is cut so the templated prompt is the largest that fits. Token counts come from the server, or from a local tokenizer for servers that can't count. A random tag at the top defeats prefix caching. Each length gets 1 warmup and 3 timed streaming requests: temperature 0, seed 42, thinking off, 256 output tokens with EOS ignored.
 5. **Sampling.** Every 0.2 s during each request, the harness records GPU memory, power, busy % and memory activity, plus server and host CPU and RAM.
-6. **Output.** Each run writes `env.json` (the resolved spec, hardware, server command, image ID, harness commit and residency check), `speed.json` (every request), `summary.json` (medians) and `run.log`.
 
 Prefill speed is prompt tokens divided by time to first token. Decode speed is (output tokens - 1) divided by the time after the first token. Both are measured at the client, so every runtime is timed the same way.
 
@@ -112,8 +110,7 @@ Prefill speed is prompt tokens divided by time to first token. Decode speed is (
 - Single user only: no concurrency sweep and no quality scoring yet.
 - vLLM's GPU memory figure is its up-front reservation (90% of GPU memory), not what the model needs.
 - The bandwidth estimate does not apply to speculative decoding.
-- On Apple silicon, "GPU memory" is system memory in use, because memory is shared.
-- Not yet run on real hardware: the NVIDIA and Apple metrics backends, the runtime templates, and prompt sizing with a local tokenizer (used for MLX and Ollama). The native and external launch paths were tested with a stand-in server. Treat the templates as starting points.
+- Not yet run on real hardware: the NVIDIA and Apple metrics, the runtime templates, and prompt sizing with a local tokenizer (used for MLX and Ollama). Local-process and external servers were tested with a stand-in server.
 
 ## Credits
 
