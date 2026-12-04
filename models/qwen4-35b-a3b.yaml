@@ -43,6 +43,6 @@ weights:
     active_gb_per_token: 9.7
   mlx-oq3e-mtp:
     repo: mlx-community/Qwen4-35B-A3B-oQ3e-mtp
-    revision: local
+    revision: ef6dc3d4873ef511aa6303ee7975250b15664bff
     format: mlx
-    size_gb: 29.0
+    size_gb: 30.9
