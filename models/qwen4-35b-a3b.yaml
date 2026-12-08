@@ -19,6 +19,12 @@ weights:
     format: safetensors
     size_gb: 60.2
     active_gb_per_token: 8.7
+  fp8-mtp1207:                          # same main weights; only the MTP layer (last 3 of 33 shards) was updated on 2026-12-07
+    repo: Qwen/Qwen4-35B-A3B-FP8
+    revision: aeea6b313e3ce2b4df043194bcb0aa3a5a25ec9c   # "Update MTP weights and model card (1207)"
+    format: safetensors
+    size_gb: 60.2
+    active_gb_per_token: 8.7
   bf16:
     repo: Qwen/Qwen4-35B-A3B
     revision: 849378c8db0d4537b7c6731738147378729d8920
