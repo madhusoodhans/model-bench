@@ -1,0 +1,12 @@
+# What to run. `python -m bench run plans/<this file>` runs it and saves results/<date>_<model>_<hardware>_<name>/.
+name: mtp-update
+title: Qwen4-35B-A3B on 1x MI300X, MTP weight update
+hardware: mi300x
+suite_names: {notes-v1: meeting notes, code-v1: "source code (rich v15.0.0)"}
+contexts: [512, 4096, 8192, 16384, 32768, 65536, 131072]
+delete_weights_after: true
+runs:
+  - {setup: qwen4-35b-a3b/vllm-fp8-mtp-nightly, suites: [notes-v1, code-v1], color: "#7a7a7a", linestyle: "--"}
+  - {setup: qwen4-35b-a3b/vllm-fp8-mtp1207-nightly, suites: [notes-v1, code-v1], color: "#2a78d6"}
+compare:
+  - {a: qwen4-35b-a3b/vllm-fp8-mtp1207-nightly, b: qwen4-35b-a3b/vllm-fp8-mtp-nightly, metrics: [decode]}

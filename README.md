@@ -10,6 +10,7 @@ It is made for comparing many models on many machines: AMD and NVIDIA GPUs, Appl
 | --- | --- | --- | --- |
 | [2026-12-04_qwen4-35b-a3b_mi300x_vllm](results/2026-12-04_qwen4-35b-a3b_mi300x_vllm/) | 1x AMD Instinct MI300X | Qwen4-35B-A3B | vLLM FP8 / FP8 + MTP / BF16 vs llama.cpp Q8_0 / BF16, meeting notes and source code |
 | [2026-12-04_qwen4-35b-a3b_mi300x_llamacpp](results/2026-12-04_qwen4-35b-a3b_mi300x_llamacpp/) | 1x AMD Instinct MI300X | Qwen4-35B-A3B | llama.cpp Q8_0 vs BF16, meeting notes |
+| [2026-12-08_qwen4-35b-a3b_mi300x_mtp-update](results/2026-12-08_qwen4-35b-a3b_mi300x_mtp-update/) | 1x AMD Instinct MI300X | Qwen4-35B-A3B | vLLM FP8 + MTP with the original vs the updated (2026-12-07) MTP weights, meeting notes and source code |
 
 [`index.csv`](index.csv) has every number from every results folder in one table: one row per folder, machine, setup, dataset and prompt length.
 
