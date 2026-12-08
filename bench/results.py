@@ -34,6 +34,8 @@ COLUMNS = ["suite", "hardware", "model", "setup", "setup_id", "ctx", "prompt_tok
            "decode_tps", "vram_total_gb", "vram_model_gb", "kv_at_ctx_gb", "server_ram_gb", "host_ram_used_gb",
            "server_cpu_cores", "host_cpu_pct", "gpu_busy_pct", "gpu_mem_busy_pct", "est_decode_bw_gbs",
            "est_decode_bw_pct", "power_avg_w", "power_max_w", "j_per_token", "like_for_like", "reused_from", "run_dir"]
+# Present only when the runs recorded them (speculative decoding on vLLM); shown after decode_tps.
+MTP_COLUMNS = ["mtp_acceptance_rate", "mtp_tokens_per_step"]
 METRIC = {"prefill": "prefill_tps", "decode": "decode_tps", "ttft": "ttft_s"}
 NOTES_START, NOTES_END = "<!-- notes: written by whoever ran the test; kept when the README is rebuilt -->", "<!-- end notes -->"
 
@@ -93,6 +95,14 @@ def folder_name(plan, runs):
 
 
 # ---------------------------------------------------------------- rows
+def columns(rows):
+    """matrix.csv columns: the MTP ones are added only when some row has them, so older folders rebuild unchanged."""
+    if not any(r.get(c) is not None for r in rows for c in MTP_COLUMNS):
+        return list(COLUMNS)
+    i = COLUMNS.index("decode_tps") + 1
+    return COLUMNS[:i] + MTP_COLUMNS + COLUMNS[i:]
+
+
 def build_rows(plan, runs, rel_to):
     multi_hw = len({hw for hw, *_ in entries(plan)}) > 1
     rows = []
@@ -118,6 +128,9 @@ def build_rows(plan, runs, rel_to):
                 "like_for_like": s_cfg.get("like_for_like", True), "reused_from": d["reused"] or "",
                 "run_dir": str(d["dir"].relative_to(rel_to)) if d["dir"].is_relative_to(rel_to) else str(d["dir"]),
             })
+            if s.get("spec_acceptance_rate") is not None:  # speculative decoding on vLLM
+                rows[-1]["mtp_acceptance_rate"] = s["spec_acceptance_rate"]
+                rows[-1]["mtp_tokens_per_step"] = s.get("spec_mean_accept_len")
     order = {(e.get("hardware", plan["hardware"]), e["setup"]): i for i, e in enumerate(plan["runs"])}
     sorder = {s: i for i, s in enumerate(dict.fromkeys(s for _, _, s, _ in entries(plan)))}
     rows.sort(key=lambda r: (sorder[r["suite"]], order[(r["hardware"], r["setup_id"])], -r["ctx"]))
@@ -161,7 +174,7 @@ def charts(plan, rows, out):
         ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:,.0f}"))
         ax.set_xlabel("context (prompt tokens)"); ax.set_ylabel(ylabel); ax.set_title(t, fontsize=10)
         ax.grid(alpha=.3); ax.spines[["top", "right"]].set_visible(False)
-        ax.legend(frameon=False, fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=3)
+        ax.legend(frameon=False, fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=1 if max(map(len, label.values())) > 50 else 3)  # long labels: one per line, so they are not cut off
 
     made = []
     for suite in suites:
@@ -177,6 +190,17 @@ def charts(plan, rows, out):
             style_ax(ax, ctxs, ylabel, f"{title}: {name}, {sname.get(suite, suite)}")
             fig.tight_layout(); fig.savefig(ch / f"{suite}_{name}.png", dpi=150); plt.close(fig)
             made.append(f"{suite}_{name}.png")
+        pk = [(k, [(r["ctx"], 100 * r["mtp_acceptance_rate"]) for r in srows
+                   if (r["hardware"], r["setup_id"]) == k and r.get("mtp_acceptance_rate") is not None]) for k in keys]
+        if any(pts for _, pts in pk):  # only for runs that recorded speculative-decoding counters
+            fig, ax = plt.subplots(figsize=(7.5, 4.8))
+            for k, pts in pk:
+                if pts:
+                    ax.plot(*zip(*pts), marker="o", lw=2, color=color[k], ls=style[k], label=label[k])
+            style_ax(ax, ctxs, "draft tokens accepted (%)", f"{title}: MTP draft acceptance, {sname.get(suite, suite)}")
+            ax.set_ylim(0, 100)
+            fig.tight_layout(); fig.savefig(ch / f"{suite}_acceptance.png", dpi=150); plt.close(fig)
+            made.append(f"{suite}_acceptance.png")
     if len(suites) > 1:
         fig, ax = plt.subplots(figsize=(8.5, 5.2))
         marks, dashes = "os^D", ["-", ":", "-.", "--"]
@@ -330,20 +354,28 @@ def write_readme(plan, folder, runs, rows, made, notes):
         sc = sorted({r["ctx"] for r in srows})
         pick = [c for c in (sc[0], 32768, sc[-1]) if c in sc]
         pick = list(dict.fromkeys(pick))
+        has_mtp = any(r.get("mtp_acceptance_rate") is not None for r in srows)
         L += [f"### {sname.get(suite, suite)}" + (f", `{suite}`" if suite in sname else ""), "",
               "| Setup | " + " | ".join(f"TTFT s @ {ctx_label(c)}" for c in pick) + " | "
-              + " | ".join(f"Decode tok/s @ {ctx_label(c)}" for c in pick) + f" | Prefill tok/s @ {ctx_label(sc[-1])} |",
-              "|---|" + "---|" * (2 * len(pick) + 1)]
+              + " | ".join(f"Decode tok/s @ {ctx_label(c)}" for c in pick) + f" | Prefill tok/s @ {ctx_label(sc[-1])} |"
+              + (f" MTP draft acceptance % @ {' / '.join(ctx_label(c) for c in pick)} |" if has_mtp else ""),
+              "|---|" + "---|" * (2 * len(pick) + 1 + has_mtp)]
         for k in dict.fromkeys((r["hardware"], r["setup_id"]) for r in srows):
             by = {r["ctx"]: r for r in srows if (r["hardware"], r["setup_id"]) == k}
             r0 = next(iter(by.values()))
             nm = r0["setup"] + ("" if r0["like_for_like"] else " ¹") + (f" (reused from `{r0['reused_from']}`)" if r0["reused_from"] else "")
             L.append(f"| {nm} | " + " | ".join(f(by[c]["ttft_s"], 2) if c in by else "–" for c in pick) + " | "
                      + " | ".join(f(by[c]["decode_tps"], 1) if c in by else "–" for c in pick) + " | "
-                     + (f(by[sc[-1]]["prefill_tps"]) if sc[-1] in by else "–") + " |")
+                     + (f(by[sc[-1]]["prefill_tps"]) if sc[-1] in by else "–") + " |"
+                     + ((" " + " / ".join(f(100 * by[c]["mtp_acceptance_rate"]) if c in by and by[c].get("mtp_acceptance_rate") is not None
+                                          else "–" for c in pick) + " |") if has_mtp else ""))
         L += [""] + [f"![{c}](charts/{c})" for c in made if c.startswith(suite + "_")] + [""]
     if "decode_by_suite.png" in made:
         L += ["![decode by dataset](charts/decode_by_suite.png)", ""]
+    if any(r.get("mtp_acceptance_rate") is not None for r in rows):
+        L += ["MTP draft acceptance = accepted draft tokens / drafted tokens, from the server's speculative-decoding counters "
+              "(`mtp_acceptance_rate` in matrix.csv; `mtp_tokens_per_step` = 1 + accepted tokens / drafts is the average number "
+              "of tokens produced per decoding step).", ""]
     L += ["Every measured column (GPU memory, KV size, CPU/RAM, GPU busy, bandwidth estimate, power, J/token) for every "
           "prompt length is in [matrix.csv](matrix.csv) and [results.yaml](results.yaml); per-request data is in `raw/`.", ""]
 
@@ -391,14 +423,14 @@ def results_yaml(plan, folder, runs, rows, F):
     for suite in dict.fromkeys(r["suite"] for r in rows):
         out["datasets"].append({"id": suite, "description": plan.get("suite_names", {}).get(suite),
                                 "sha256": hashlib.sha256((config.suite(suite) / "suite.json").read_bytes()).hexdigest()})
-    keep = [c for c in COLUMNS if c not in ("suite", "hardware", "model", "setup", "setup_id", "like_for_like",
+    keep = [c for c in columns(rows) if c not in ("suite", "hardware", "model", "setup", "setup_id", "like_for_like",
                                             "reused_from", "run_dir")]
     for (hw, sid, suite), d in runs.items():
         v = facts[(hw, sid, suite)]
         out["results"].append({
             "setup": sid, "dataset": suite, "hardware": hw, "run": d["dir"].name, "reused_from": d["reused"],
             "fully_on_gpu": v["gpu_resident"], "image_id": v["image_id"], "load_time_s": v["load_time_s"],
-            "by_prompt_length": [{k: rnd(r[k]) for k in keep} for r in rows
+            "by_prompt_length": [{k: rnd(r.get(k)) for k in keep} for r in rows
                                  if (r["hardware"], r["setup_id"], r["suite"]) == (hw, sid, suite)]})
     return yaml.safe_dump(out, sort_keys=False, allow_unicode=True, width=120)
 
@@ -422,7 +454,7 @@ def build(dest, plan, runs):
     folder = dest.name
     rows = build_rows(plan, runs, dest)
     with open(dest / "matrix.csv", "w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=COLUMNS)
+        w = csv.DictWriter(fh, fieldnames=columns(rows))
         w.writeheader()
         w.writerows(rows)
     made = charts(plan, rows, dest)
@@ -500,7 +532,11 @@ def index():
     if not rows:
         sys.exit("no results folders with results.yaml")
     with open(config.ROOT / "index.csv", "w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=list(rows[0]))
+        cols = list(dict.fromkeys(k for r in rows for k in r))  # union: MTP columns appear only for some folders
+        mtp = [c for c in MTP_COLUMNS if c in cols]
+        cols = [c for c in cols if c not in mtp]
+        i = cols.index("decode_tps") + 1 if "decode_tps" in cols else len(cols)
+        w = csv.DictWriter(fh, fieldnames=cols[:i] + mtp + cols[i:])
         w.writeheader()
         w.writerows(rows)
     print(f"wrote index.csv: {len(rows)} rows from {len({r['folder'] for r in rows})} results folders")

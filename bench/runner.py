@@ -7,6 +7,7 @@ busy %, memory activity and server/host CPU and RAM are sampled.
 import datetime as dt
 import hashlib
 import json
+import re
 import statistics
 import subprocess
 import time
@@ -25,7 +26,8 @@ MEDIAN_KEYS = ["prompt_tokens", "prompt_tps", "gen_tps", "ttft_s", "peak_vram_gb
                "power_avg_w", "gpu_busy_avg_pct", "est_decode_bw_gbs",
                "prompt_tps_client", "gen_tps_client", "power_max_w", "j_per_gen_token", "gpu_mem_busy_avg_pct",
                "gpu_mem_busy_max_pct", "server_cpu_cores", "server_cpu_pct_of_host", "host_cpu_pct",
-               "server_ram_anon_peak_gb", "server_cgroup_mem_peak_gb", "host_ram_used_peak_gb"]
+               "server_ram_anon_peak_gb", "server_cgroup_mem_peak_gb", "host_ram_used_peak_gb",
+               "spec_acceptance_rate", "spec_mean_accept_len"]  # the last two exist only for speculative decoding on vLLM
 
 
 class Log:
@@ -58,6 +60,37 @@ def med_spread(xs):
     return m, (max(xs) - min(xs)) / m if m else None
 
 
+SPEC_KEYS = ("num_drafts", "num_draft_tokens", "num_accepted_tokens")
+SPEC_LINE = re.compile(r"vllm:spec_decode_(num_drafts|num_draft_tokens|num_accepted_tokens)(?:_total)?(?:\{[^}]*\})?\s+(\S+)$")
+
+
+def spec_counters(c):
+    """vLLM speculative-decoding counters from /metrics, summed over labels.
+    None when the server exposes none (llama.cpp, oMLX ...): nothing is recorded then."""
+    try:
+        r = c.s.get(c.base + "/metrics", timeout=10)
+        txt = r.text if r.ok else ""
+    except Exception:
+        return None
+    tot = {}
+    for ln in txt.splitlines():
+        m = SPEC_LINE.match(ln)
+        if m:
+            tot[m.group(1)] = tot.get(m.group(1), 0.0) + float(m.group(2))
+    return tot or None
+
+
+def spec_stats(before, after):
+    """Per-request draft acceptance: accepted / drafted tokens, and mean tokens per step (1 + accepted / drafts)."""
+    if not before or not after:
+        return {}
+    d = {k: after.get(k, 0) - before.get(k, 0) for k in SPEC_KEYS}
+    if d["num_draft_tokens"] <= 0:
+        return {}
+    return {"spec_acceptance_rate": d["num_accepted_tokens"] / d["num_draft_tokens"],
+            "spec_mean_accept_len": 1 + d["num_accepted_tokens"] / d["num_drafts"] if d["num_drafts"] else None}
+
+
 def phase_speed(c, gpu, proc, suite, filler, out, baseline, smoke, active_gb, contexts, log):
     sp = suite["speed"]
     ctxs = [512] if smoke else (contexts or sp["contexts"])
@@ -67,8 +100,10 @@ def phase_speed(c, gpu, proc, suite, filler, out, baseline, smoke, active_gb, co
         runs = []
         for r in range(warm + timed):
             msgs, n = sized_messages(c, filler, ctx, sp["instruction"], uuid.uuid4().hex[:12])
+            sc0 = spec_counters(c)
             with Sampler(gpu, proc) as vp:
                 o = c.chat(msgs, sp["gen_tokens"], ignore_eos=True)
+            spec = spec_stats(sc0, spec_counters(c))
             if o["error"]:
                 raise RuntimeError(f"speed ctx={ctx}: {o['error']}")
             u, tm = o["usage"] or {}, o["timings"] or {}
@@ -84,7 +119,7 @@ def phase_speed(c, gpu, proc, suite, filler, out, baseline, smoke, active_gb, co
                 "peak_vram_gb": vp.peak / 1e9, "peak_vram_model_gb": (vp.peak - baseline) / 1e9,
                 "finish_reason": o["finish_reason"], "timings_raw": tm,
                 "text_preview": (o["reasoning"] + o["content"])[:300],
-                **vp.stats(),
+                **vp.stats(), **spec,
             }
             if active_gb and run["gen_tps"]:
                 run["est_decode_bw_gbs"] = run["gen_tps"] * active_gb
