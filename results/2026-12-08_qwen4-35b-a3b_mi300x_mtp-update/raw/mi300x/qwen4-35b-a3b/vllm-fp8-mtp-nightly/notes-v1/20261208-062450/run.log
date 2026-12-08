@@ -1,0 +1,233 @@
+[06:24:50] run qwen4-35b-a3b-vllm-fp8-mtp-orig-nightly -> ~/model-bench/results/qwen4-35b-a3b-vllm-fp8-mtp-orig-nightly/20261208-062450 phases=['speed'] smoke=False
+[06:24:55] VRAM baseline (other tenants) 4.3 GB
+[06:24:55] starting server: docker run -d --name mb-server --device /dev/kfd --device /dev/dri --group-add video --security-opt seccomp=unconfined -e HIP_VISIBLE_DEVICES=0 --ipc=host -v ${HF_CACHE}:/root/.cache/huggingface:ro -e VLLM_ROCM_USE_AITER=1 -e HF_HUB_OFFLINE=1 -e HF_MODULES_CACHE=/tmp/hf_modules -p 127.0.0.1:8663:8000 vllm/vllm-openai-rocm:nightly-c0e35334b8c4c904f45bd41eea3035a6634377d4 /root/.cache/huggingface/hub/models--Qwen--Qwen4-35B-A3B-FP8/snapshots/4d35041fcd017a5608bd83bb65388757919d029c --served-model-name qwen4-35b-a3b --max-model-len 133120 --gpu-memory-utilization 0.90 --max-num-seqs 4 --seed 42 --language-model-only --no-enable-prefix-caching --cpu-offload-gb 0 --trust-remote-code --reasoning-parser qwen4 --speculative-config {"method":"mtp","num_speculative_tokens":3,"index_share_for_mtp_iteration":true,"draft_lm_head_quantization":"fp8"}
+[06:27:05] fully-on-GPU check: {"vram_model_gb": 183.24, "weights_gb": 60.2, "server_ram_anon_gb": 5.32, "server_cgroup_mem_gb": 45.04, "host_ram_used_gb": 57.26, "pass": true}
+[06:27:05] server up; model footprint 183.2 GB
+[06:27:07] speed ctx=512 run=0 (warmup) prompt=511 gen=256 pp=525.6 tg=317.90 ttft=0.97s vram=183.4GB
+[06:27:09] speed ctx=512 run=1 prompt=512 gen=256 pp=475.2 tg=331.70 ttft=1.08s vram=183.4GB
+[06:27:10] speed ctx=512 run=2 prompt=512 gen=256 pp=4125.7 tg=326.99 ttft=0.12s vram=183.4GB
+[06:27:11] speed ctx=512 run=3 prompt=512 gen=256 pp=4278.4 tg=307.95 ttft=0.12s vram=183.4GB
+[06:27:12] speed ctx=4096 run=0 (warmup) prompt=4096 gen=256 pp=6518.7 tg=315.16 ttft=0.63s vram=183.8GB
+[06:27:14] speed ctx=4096 run=1 prompt=4096 gen=256 pp=31819.5 tg=324.28 ttft=0.13s vram=183.8GB
+[06:27:15] speed ctx=4096 run=2 prompt=4096 gen=256 pp=32012.3 tg=339.95 ttft=0.13s vram=183.8GB
+[06:27:16] speed ctx=4096 run=3 prompt=4096 gen=256 pp=31939.3 tg=337.06 ttft=0.13s vram=183.8GB
+[06:27:17] speed ctx=8192 run=0 (warmup) prompt=8192 gen=256 pp=35863.7 tg=353.87 ttft=0.23s vram=184.6GB
+[06:27:18] speed ctx=8192 run=1 prompt=8192 gen=256 pp=35788.7 tg=311.33 ttft=0.23s vram=184.6GB
+[06:27:19] speed ctx=8192 run=2 prompt=8192 gen=256 pp=36076.5 tg=320.20 ttft=0.23s vram=184.6GB
+[06:27:20] speed ctx=8192 run=3 prompt=8192 gen=256 pp=36064.5 tg=331.63 ttft=0.23s vram=184.6GB
+[06:27:22] speed ctx=16384 run=0 (warmup) prompt=16383 gen=256 pp=18023.5 tg=292.96 ttft=0.91s vram=186.0GB
+[06:27:24] speed ctx=16384 run=1 prompt=16384 gen=256 pp=36584.3 tg=314.79 ttft=0.45s vram=186.0GB
+[06:27:26] speed ctx=16384 run=2 prompt=16384 gen=256 pp=36882.2 tg=311.74 ttft=0.44s vram=186.0GB
+[06:27:27] speed ctx=16384 run=3 prompt=16384 gen=256 pp=36732.7 tg=306.30 ttft=0.45s vram=186.0GB
+[06:27:29] speed ctx=32768 run=0 (warmup) prompt=32768 gen=256 pp=35388.3 tg=308.61 ttft=0.93s vram=186.0GB
+[06:27:32] speed ctx=32768 run=1 prompt=32768 gen=256 pp=35364.6 tg=294.27 ttft=0.93s vram=186.0GB
+[06:27:34] speed ctx=32768 run=2 prompt=32767 gen=256 pp=35368.5 tg=313.94 ttft=0.93s vram=186.0GB
+[06:27:36] speed ctx=32768 run=3 prompt=32767 gen=256 pp=35410.9 tg=314.36 ttft=0.93s vram=186.0GB
+[06:27:39] speed ctx=65536 run=0 (warmup) prompt=65536 gen=256 pp=33909.9 tg=334.22 ttft=1.93s vram=186.0GB
+[06:27:43] speed ctx=65536 run=1 prompt=65536 gen=256 pp=33842.9 tg=310.98 ttft=1.94s vram=186.0GB
+[06:27:46] speed ctx=65536 run=2 prompt=65536 gen=256 pp=33899.1 tg=297.53 ttft=1.93s vram=186.0GB
+[06:27:50] speed ctx=65536 run=3 prompt=65536 gen=256 pp=33878.5 tg=305.43 ttft=1.93s vram=186.0GB
+[06:27:56] speed ctx=131072 run=0 (warmup) prompt=131072 gen=256 pp=32363.0 tg=289.00 ttft=4.05s vram=186.0GB
+[06:28:03] speed ctx=131072 run=1 prompt=131072 gen=256 pp=32294.9 tg=299.09 ttft=4.06s vram=186.0GB
+[06:28:09] speed ctx=131072 run=2 prompt=131072 gen=256 pp=32315.9 tg=291.77 ttft=4.06s vram=186.0GB
+[06:28:16] speed ctx=131072 run=3 prompt=131072 gen=256 pp=32310.4 tg=307.60 ttft=4.06s vram=186.0GB
+[06:28:16] SUMMARY {
+ "profile": "qwen4-35b-a3b-vllm-fp8-mtp-orig-nightly",
+ "model": "Qwen/Qwen4-35B-A3B",
+ "weights": "Qwen/Qwen4-35B-A3B-FP8 @ 4d35041f safetensors, original MTP weights (2026-12-04) (60.2 GB)",
+ "runtime": "vLLM 0.35.0rc1.dev342 (official nightly c0e35334), ROCm SDK 10.1.0, AITER on, 1x MI300X",
+ "run_dir": "~/model-bench/results/qwen4-35b-a3b-vllm-fp8-mtp-orig-nightly/20261208-062450",
+ "active_weight_gb_per_token": 8.7,
+ "speed": [
+  {
+   "ctx": 512,
+   "prompt_tokens": 512,
+   "prompt_tps": 4125.655208753282,
+   "gen_tps": 326.98538537286686,
+   "gen_spread": 0.07263672259359977,
+   "ttft_s": 0.1241015000268817,
+   "peak_vram_gb": 187.646763008,
+   "peak_vram_model_gb": 183.37773568,
+   "power_avg_w": 527.6,
+   "gpu_busy_avg_pct": 80.0,
+   "est_decode_bw_gbs": 2844.7728527439413,
+   "prompt_tps_client": 4125.655208753282,
+   "gen_tps_client": 326.98538537286686,
+   "power_max_w": 629.0,
+   "j_per_gen_token": 2.1306799352169037,
+   "gpu_mem_busy_avg_pct": 19.4,
+   "gpu_mem_busy_max_pct": 26.0,
+   "server_cpu_cores": 1.9832397245483124,
+   "server_cpu_pct_of_host": 9.916198622741563,
+   "host_cpu_pct": 16.658329164582288,
+   "server_ram_anon_peak_gb": 5.386047488,
+   "server_cgroup_mem_peak_gb": 45.14451456,
+   "host_ram_used_peak_gb": 57.384620032,
+   "spec_acceptance_rate": 0.4393939393939394,
+   "spec_mean_accept_len": 2.3181818181818183
+  },
+  {
+   "ctx": 4096,
+   "prompt_tokens": 4096,
+   "prompt_tps": 31939.27574996991,
+   "gen_tps": 337.0574099540361,
+   "gen_spread": 0.04647934081711293,
+   "ttft_s": 0.12824335880577564,
+   "peak_vram_gb": 188.082999296,
+   "peak_vram_model_gb": 183.813971968,
+   "power_avg_w": 555.8,
+   "gpu_busy_avg_pct": 80.4,
+   "est_decode_bw_gbs": 2932.3994666001136,
+   "prompt_tps_client": 31939.27574996991,
+   "gen_tps_client": 337.0574099540361,
+   "power_max_w": 629.0,
+   "j_per_gen_token": 2.176716754771769,
+   "gpu_mem_busy_avg_pct": 19.4,
+   "gpu_mem_busy_max_pct": 25.0,
+   "server_cpu_cores": 1.9737939899709096,
+   "server_cpu_pct_of_host": 9.868969949854549,
+   "host_cpu_pct": 16.800000000000004,
+   "server_ram_anon_peak_gb": 5.386305536,
+   "server_cgroup_mem_peak_gb": 45.145223168,
+   "host_ram_used_peak_gb": 57.406152704,
+   "spec_acceptance_rate": 0.4919093851132686,
+   "spec_mean_accept_len": 2.475728155339806
+  },
+  {
+   "ctx": 8192,
+   "prompt_tokens": 8192,
+   "prompt_tps": 36064.519621550084,
+   "gen_tps": 320.19767997692816,
+   "gen_spread": 0.0634190657632408,
+   "ttft_s": 0.2271484574303031,
+   "peak_vram_gb": 188.823298048,
+   "peak_vram_model_gb": 184.55427072,
+   "power_avg_w": 568.3333333333334,
+   "gpu_busy_avg_pct": 82.0,
+   "est_decode_bw_gbs": 2785.719815799275,
+   "prompt_tps_client": 36064.519621550084,
+   "gen_tps_client": 320.19767997692816,
+   "power_max_w": 671.0,
+   "j_per_gen_token": 2.6716792567943535,
+   "gpu_mem_busy_avg_pct": 19.166666666666668,
+   "gpu_mem_busy_max_pct": 25.0,
+   "server_cpu_cores": 1.9496237200244257,
+   "server_cpu_pct_of_host": 9.74811860012213,
+   "host_cpu_pct": 17.1940049958368,
+   "server_ram_anon_peak_gb": 5.3864448,
+   "server_cgroup_mem_peak_gb": 45.145145344,
+   "host_ram_used_peak_gb": 57.382178816,
+   "spec_acceptance_rate": 0.4537037037037037,
+   "spec_mean_accept_len": 2.361111111111111
+  },
+  {
+   "ctx": 16384,
+   "prompt_tokens": 16384,
+   "prompt_tps": 36732.675826814935,
+   "gen_tps": 311.7385042491048,
+   "gen_spread": 0.027206477769811954,
+   "ttft_s": 0.44603339210152626,
+   "peak_vram_gb": 190.29972992,
+   "peak_vram_model_gb": 186.030702592,
+   "power_avg_w": 595.2857142857143,
+   "gpu_busy_avg_pct": 84.0,
+   "est_decode_bw_gbs": 2712.1249869672115,
+   "prompt_tps_client": 36732.675826814935,
+   "gen_tps_client": 311.7385042491048,
+   "power_max_w": 739.0,
+   "j_per_gen_token": 3.2643976324637025,
+   "gpu_mem_busy_avg_pct": 18.857142857142858,
+   "gpu_mem_busy_max_pct": 25.0,
+   "server_cpu_cores": 1.9765025521123767,
+   "server_cpu_pct_of_host": 9.882512760561884,
+   "host_cpu_pct": 16.452533904354027,
+   "server_ram_anon_peak_gb": 5.386883072,
+   "server_cgroup_mem_peak_gb": 45.146054656,
+   "host_ram_used_peak_gb": 57.39728896,
+   "spec_acceptance_rate": 0.44648318042813456,
+   "spec_mean_accept_len": 2.3394495412844036
+  },
+  {
+   "ctx": 32768,
+   "prompt_tokens": 32767,
+   "prompt_tps": 35368.47942907445,
+   "gen_tps": 313.9431906102529,
+   "gen_spread": 0.06398698777254481,
+   "ttft_s": 0.9264463875442743,
+   "peak_vram_gb": 190.299746304,
+   "peak_vram_model_gb": 186.030718976,
+   "power_avg_w": 633.5555555555555,
+   "gpu_busy_avg_pct": 87.11111111111111,
+   "est_decode_bw_gbs": 2731.3057583092,
+   "prompt_tps_client": 35368.47942907445,
+   "gen_tps_client": 313.9431906102529,
+   "power_max_w": 750.0,
+   "j_per_gen_token": 4.46757454590665,
+   "gpu_mem_busy_avg_pct": 18.0,
+   "gpu_mem_busy_max_pct": 25.0,
+   "server_cpu_cores": 2.024097721841857,
+   "server_cpu_pct_of_host": 10.120488609209286,
+   "host_cpu_pct": 16.597280044407437,
+   "server_ram_anon_peak_gb": 5.387677696,
+   "server_cgroup_mem_peak_gb": 45.148483584,
+   "host_ram_used_peak_gb": 57.399259136,
+   "spec_acceptance_rate": 0.46417445482866043,
+   "spec_mean_accept_len": 2.3925233644859816
+  },
+  {
+   "ctx": 65536,
+   "prompt_tokens": 65536,
+   "prompt_tps": 33878.49367063484,
+   "gen_tps": 305.4348159839283,
+   "gen_spread": 0.044039398177304095,
+   "ttft_s": 1.9344425592571497,
+   "peak_vram_gb": 190.299774976,
+   "peak_vram_model_gb": 186.030747648,
+   "power_avg_w": 674.2857142857143,
+   "gpu_busy_avg_pct": 91.42857142857143,
+   "est_decode_bw_gbs": 2657.2828990601756,
+   "prompt_tps_client": 33878.49367063484,
+   "gen_tps_client": 305.4348159839283,
+   "power_max_w": 752.0,
+   "j_per_gen_token": 7.395901270210743,
+   "gpu_mem_busy_avg_pct": 17.642857142857142,
+   "gpu_mem_busy_max_pct": 25.0,
+   "server_cpu_cores": 2.0329627817087963,
+   "server_cpu_pct_of_host": 10.16481390854398,
+   "host_cpu_pct": 17.156600748262964,
+   "server_ram_anon_peak_gb": 5.390815232,
+   "server_cgroup_mem_peak_gb": 45.154168832,
+   "host_ram_used_peak_gb": 57.406783488,
+   "spec_acceptance_rate": 0.44954128440366975,
+   "spec_mean_accept_len": 2.3486238532110093
+  },
+  {
+   "ctx": 131072,
+   "prompt_tokens": 131072,
+   "prompt_tps": 32310.354949754746,
+   "gen_tps": 299.09246177504923,
+   "gen_spread": 0.05292824096056698,
+   "ttft_s": 4.0566561464220285,
+   "peak_vram_gb": 190.299803648,
+   "peak_vram_model_gb": 186.03077632,
+   "power_avg_w": 703.0,
+   "gpu_busy_avg_pct": 94.88,
+   "est_decode_bw_gbs": 2602.104417442928,
+   "prompt_tps_client": 32310.354949754746,
+   "gen_tps_client": 299.09246177504923,
+   "power_max_w": 752.0,
+   "j_per_gen_token": 13.767083298414946,
+   "gpu_mem_busy_avg_pct": 17.24,
+   "gpu_mem_busy_max_pct": 25.0,
+   "server_cpu_cores": 2.014868023727468,
+   "server_cpu_pct_of_host": 10.07434011863734,
+   "host_cpu_pct": 16.6816412099431,
+   "server_ram_anon_peak_gb": 5.399486464,
+   "server_cgroup_mem_peak_gb": 45.167501312,
+   "host_ram_used_peak_gb": 57.406464,
+   "spec_acceptance_rate": 0.44954128440366975,
+   "spec_mean_accept_len": 2.3486238532110093
+  }
+ ]
+}
+[06:28:19] done
